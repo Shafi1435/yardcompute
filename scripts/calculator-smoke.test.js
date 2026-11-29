@@ -41,7 +41,7 @@ test("grass seed calculator matches the documented 800-square-foot example", () 
   assert.equal(result[0][1], "800.00 sq ft");
   assert.equal(result[1][1], "4.00 lb");
   assert.equal(result[2][1], "4.40 lb");
-  assert.equal(result[3][1], "1 bags");
+  assert.equal(result[3][1], "1 bag");
 });
 
 test("fence picket spacing calculator keeps the 100-foot example within the 2-inch maximum gap", () => {

@@ -163,3 +163,41 @@ for (const [page, key, overrides, phrases, expected] of crossCases) {
     for (const phrase of phrases) assert.ok(html.includes(phrase), `${page} should mention "${phrase}"`);
   });
 }
+
+// Quick-answer boxes (2026-11-29): every figure in a box must match the calculator.
+const quickAnswerCases = [
+  ["guides/paver-calculation", "paver-calculator", { length: 10, width: 10 }, { "Pavers without waste": "400 pavers", "Pavers to order": "440 pavers" }, ["<strong>400 pavers</strong> of 6 × 6 in (<strong>440</strong>"]],
+  ["guides/paver-calculation", "paver-calculator", { length: 10, width: 10, paverLength: 16, paverWidth: 16 }, { "Pavers without waste": "57 pavers", "Pavers to order": "62 pavers" }, ["<strong>57 pavers</strong> of 16 × 16 in (<strong>62</strong>"]],
+  ["guides/paver-calculation", "paver-calculator", { length: 3, width: 25, paverLength: 4, paverWidth: 8 }, { "Pavers without waste": "338 pavers", "Pavers to order": "372 pavers" }, ["<strong>338 pavers</strong>, or <strong>372</strong>"]],
+  ["fence-calculators/fence-gate-calculator", "fence-gate-calculator", {}, { "Gate area": "24.00 sq ft", "Pickets without waste": "9 pickets", "Pickets to order": "10 pickets" }, ["<strong>24 sq ft</strong>", "<strong>9 pickets</strong> across, or <strong>10 pickets</strong>"]],
+  ["fence-calculators/fence-gate-calculator", "fence-gate-calculator", { width: 3 }, { "Pickets without waste": "7 pickets", "Pickets to order": "8 pickets" }, ["3 ft gate needs 7 pickets (8 with extra)"]],
+  ["fence-calculators/fence-gate-calculator", "fence-gate-calculator", { width: 5 }, { "Pickets without waste": "11 pickets", "Pickets to order": "13 pickets" }, ["5 ft gate needs 11 (13 with extra)"]],
+  ["landscaping-calculators/grass-seed-calculator", "grass-seed-calculator", {}, { "Base seed": "4.00 lb", "Seed to order": "4.40 lb", "Approx. bags to order": "1 bag" }, ["800 sq ft lawn needs <strong>4.00 lb</strong> (<strong>4.40 lb</strong>"]],
+  ["landscaping-calculators/grass-seed-calculator", "grass-seed-calculator", { length: 100, width: 50 }, { "Base seed": "25.00 lb", "Seed to order": "27.50 lb", "Approx. bags to order": "2 bags" }, ["5,000 sq ft lawn needs <strong>25.00 lb</strong> (<strong>27.50 lb</strong>"]],
+  ["guides/fence-post-spacing", "fence-post-spacing-calculator", {}, { "Posts": "14 posts", "Fence bays": "13 bays", "Adjusted spacing": "7.69 ft" }, ["<strong>13 sections and 14 posts</strong>", "<strong>7.69 ft</strong>"]],
+  ["fence-calculators/fence-panel-calculator", "fence-panel-calculator", {}, { "Fence panels": "13 panels", "Panels to order": "15 panels", "Posts": "14 posts" }, ["<strong>13 panels and 14 posts</strong> (15 panels"]],
+  ["fence-calculators/fence-panel-calculator", "fence-panel-calculator", { panel: 6 }, { "Fence panels": "17 panels", "Panels to order": "19 panels", "Posts": "18 posts" }, ["<strong>17 panels and 18 posts</strong> (19 panels"]],
+];
+
+for (const [page, key, overrides, expected, phrases] of quickAnswerCases) {
+  test(`quick answer on ${page} matches ${key} ${JSON.stringify(overrides)}`, () => {
+    const results = run(key, overrides);
+    for (const [label, value] of Object.entries(expected)) assert.equal(results[label], value, `${key}: ${label}`);
+    const html = fs.readFileSync(path.join(__dirname, "..", "public", page, "index.html"), "utf8");
+    const box = html.slice(html.indexOf('class="quick-answer"'), html.indexOf("</section>", html.indexOf('class="quick-answer"')));
+    assert.ok(box.length > 0, `${page} should have a quick-answer box`);
+    for (const phrase of phrases) assert.ok(box.includes(phrase), `${page} quick answer should mention "${phrase}"`);
+  });
+}
+
+test("fence post spacing calculator default matches its 100 ft page example", () => {
+  const results = run("fence-post-spacing-calculator");
+  assert.equal(results["Posts"], "14 posts");
+  assert.ok(pageText("fence-post-spacing-calculator").includes("14 posts and the adjusted spacing is about 7.69 ft"));
+});
+
+test("singular units read correctly", () => {
+  assert.equal(run("fence-post-spacing-calculator", { length: 8 })["Fence bays"], "1 bay");
+  assert.equal(run("driveway-gravel-calculator")["Approx. truckloads"], "1 load");
+  assert.equal(run("driveway-gravel-calculator", { length: 100 })["Approx. truckloads"], "3 loads");
+});

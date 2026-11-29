@@ -98,6 +98,19 @@ PENDING:
 - Next runs: embeddable widget (fence post spacing first), then quick-answer boxes; remaining demand candidates: gate cost calculator (24), sandbag calculator (18).
 - Dec GSC export: check impressions for the deck size calculator, driveway area calculator and measure-concrete-thickness guide.
 
+## Change log — 2026-11-29 (owner session after GSC export: ranking push)
+Context: owner uploaded a new GSC export (3 months to 2026-11-27): 3 clicks, 4,642 impressions, avg position improving from ~60 (Oct) to ~35–45 (Nov); 379 of 590 queries rank beyond 50. Owner decided: rank as fast as possible, so pages near page 1 come before new pages. Full numbers are in the Project doc claude/yardcompute-status.md.
+DONE:
+- Quick-answer box (roadmap feature #1) at the top of the 5 best striking-distance pages, every figure computed from the calculators and covered by tests: /guides/paver-calculation/ (300 impr, pos 27), /fence-calculators/fence-gate-calculator/ (263, 21.9), /landscaping-calculators/grass-seed-calculator/ (178, 23.1), /guides/fence-post-spacing/ (144, 13.7), /fence-calculators/fence-panel-calculator/ (66, 18.1). New .quick-answer style in styles.css. Titles/meta left unchanged (rewritten in PR #40 two weeks ago; give them time).
+- Internal links to those 5 pages added from 10 related calculator pages (paver sand, polymeric sand, permeable paver, fence picket, fence, fence post concrete, fence rail, fence post spacing, privacy fence materials, mulch).
+- Bug fixes: fence post spacing calculator default length was 1 ft (showed 2 posts / 1 bays) — now 100 ft to match its page example (14 posts, 7.69 ft); singular units ("1 bag", "1 bay", "1 load") in the grass seed, fence post spacing and driveway gravel calculators.
+- 13 new tests (117 total).
+- Weekly scheduled task updated: step 4 now improves the 2 best "pages to push" each run before building any new page; widget continues when there is room.
+
+PENDING:
+- Next runs: rotate through the next striking-distance pages (fence rail calc 24.5, gravel bag calc 22.7, permeable paver calc 17.6, concrete order quantity guide 19.8, post hole concrete guide 28.0) and the high-volume pages at 40–65 (pea gravel, fence post concrete, post hole concrete, retaining wall, concrete footing).
+- Late Dec GSC export: compare the 5 quick-answer pages against the 2026-11-29 numbers.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).
@@ -119,7 +132,7 @@ PENDING:
 ## Weekly maintenance routine (owner approved 2026-11-15: merge without asking if all checks pass)
 1. Pull main, run `npm test`, run the link/SEO audit; fix anything broken first.
 2. Add 5 new pins (spread across boards, prefer pages with GSC impressions) -> build.py -> tests.
-3. One content improvement: a striking-distance page or a new page for proven demand (deck size calculator, how to measure concrete thickness, driveway area calculator, gate cost calculator, sandbag calculator). New calculators need config + page + sitemap entry in src/worker.js + example tests.
+3. Ranking work first (owner, 2026-11-29): improve the 2 best striking-distance pages from the status doc (quick answer, real GSC queries, internal links, tests) before any new page. New pages only for proven demand (gate cost calculator, sandbag calculator, road base calculator). New calculators need config + page + sitemap entry in src/worker.js + example tests.
 4. Never: fake authors/reviews, mass thin pages, Reddit or other posting as the owner, changes to Cloudflare/GSC settings, deleting pages without a redirect.
 5. Open a PR, wait for checks, squash-merge, confirm the deploy workflow succeeded, spot-check one live page.
 6. Append a dated entry to this change log (DONE / PENDING).
