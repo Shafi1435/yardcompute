@@ -99,6 +99,20 @@ const cases = [
   ["deck-size-calculator", { height: 48 }, { "Guardrail": "Required (over 30 in high)", "Stair risers": "7 risers at 6.86 in", "Stair treads": "6 treads" }, ["<td>48 in</td><td>7 risers at 6.86 in</td><td>6 treads</td><td>Yes</td>"]],
   ["deck-size-calculator", { height: 12 }, { "Stair risers": "2 risers at 6.00 in", "Stair treads": "1 tread" }, []],
   ["deck-size-calculator", { height: 6 }, { "Stair risers": "1 riser at 6.00 in", "Stair treads": "0 treads" }, []],
+  ["driveway-area-calculator", {}, { "Main driveway": "600.00 sq ft", "Apron flare": "18.00 sq ft", "Total area": "618.00 sq ft", "Square yards": "68.67 sq yd", "Edge length (both sides)": "101.4 ft" }, ["<strong>600.00 sq ft</strong>", "<strong>18.00 sq ft</strong>", "<strong>618.00 sq ft</strong>", "<strong>68.67 sq yd</strong>", "<strong>101.4 ft</strong>", "6.71 ft"]],
+  ["driveway-area-calculator", { streetWidth: 12 }, { "Apron flare": "0.00 sq ft", "Total area": "600.00 sq ft", "Square yards": "66.67 sq yd", "Edge length (both sides)": "100.0 ft" }, ["600.00 sq ft, 66.67 sq yd and 100.0 ft of edge"]],
+  ["driveway-area-calculator", { length: 40, width: 20, streetWidth: 26 }, { "Apron flare": "18.00 sq ft" }, ["20 ft driveway that widens to 26 ft over the same 6 ft also adds 18.00 sq ft"]],
+  ["driveway-area-calculator", { length: 12, width: 10, streetWidth: 10 }, { "Total area": "120.00 sq ft" }, ["adds 120.00 sq ft, for 618.00 + 120.00 = 738.00 sq ft"]],
+  ["driveway-area-calculator", { flareLength: 80 }, { "Apron flare": "150.00 sq ft", "Edge length (both sides)": "100.2 ft" }, []],
+  ["driveway-area-calculator", { length: 20, width: 10, streetWidth: 10 }, { "Total area": "200.00 sq ft", "Square yards": "22.22 sq yd" }, ["<td>20 × 10 ft</td><td>200.00 sq ft</td><td>22.22 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 20, width: 12, streetWidth: 12 }, { "Total area": "240.00 sq ft", "Square yards": "26.67 sq yd" }, ["<td>20 × 12 ft</td><td>240.00 sq ft</td><td>26.67 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 40, width: 12, streetWidth: 12 }, { "Total area": "480.00 sq ft", "Square yards": "53.33 sq yd" }, ["<td>40 × 12 ft</td><td>480.00 sq ft</td><td>53.33 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 50, width: 12, streetWidth: 12 }, { "Total area": "600.00 sq ft", "Square yards": "66.67 sq yd" }, ["<td>50 × 12 ft</td><td>600.00 sq ft</td><td>66.67 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 40, width: 16, streetWidth: 16 }, { "Total area": "640.00 sq ft", "Square yards": "71.11 sq yd" }, ["<td>40 × 16 ft</td><td>640.00 sq ft</td><td>71.11 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 20, width: 20, streetWidth: 20 }, { "Total area": "400.00 sq ft", "Square yards": "44.44 sq yd" }, ["<td>20 × 20 ft</td><td>400.00 sq ft</td><td>44.44 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 40, width: 20, streetWidth: 20 }, { "Total area": "800.00 sq ft", "Square yards": "88.89 sq yd" }, ["<td>40 × 20 ft</td><td>800.00 sq ft</td><td>88.89 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 24, width: 24, streetWidth: 24 }, { "Total area": "576.00 sq ft", "Square yards": "64.00 sq yd" }, ["<td>24 × 24 ft</td><td>576.00 sq ft</td><td>64.00 sq yd</td>"]],
+  ["driveway-area-calculator", { length: 60, width: 24, streetWidth: 24 }, { "Total area": "1440.00 sq ft", "Square yards": "160.00 sq yd" }, ["<td>60 × 24 ft</td><td>1440.00 sq ft</td><td>160.00 sq yd</td>"]],
 ];
 
 for (const [key, overrides, expected, phrases] of cases) {
@@ -129,5 +143,23 @@ for (const [guide, key, overrides, expected] of guideCases) {
       assert.ok(results.includes(value) || results.some((r) => r.startsWith(value)), `${key}: calculator does not return "${value}"`);
       assert.ok(html.includes(value), `${guide} should mention "${value}"`);
     }
+  });
+}
+
+// Calculator pages that quote another calculator's results (e.g. the driveway area page's materials table).
+const crossCases = [
+  ["driveway-area-calculator", "concrete-driveway-calculator", { length: 618, width: 1, depth: 4 }, ["<td>Concrete, 4 in</td><td>226.60 cu ft</td><td>8.39 yd³</td>"], { "Order volume": "226.60 cu ft", "Cubic yards": "8.39 yd³" }],
+  ["driveway-area-calculator", "concrete-driveway-calculator", { length: 618, width: 1, depth: 5 }, ["<td>Concrete, 5 in</td><td>283.25 cu ft</td><td>10.49 yd³</td>"], { "Order volume": "283.25 cu ft", "Cubic yards": "10.49 yd³" }],
+  ["driveway-area-calculator", "concrete-driveway-calculator", { length: 618, width: 1, depth: 6 }, ["<td>Concrete, 6 in</td><td>339.90 cu ft</td><td>12.59 yd³</td>"], { "Order volume": "339.90 cu ft", "Cubic yards": "12.59 yd³" }],
+  ["driveway-area-calculator", "driveway-gravel-calculator", { length: 618, width: 1, depth: 4 }, ["about 11.90 tons", "<td>226.60 cu ft</td><td>8.39 yd³</td>"], { "Order volume with 10% waste": "226.60 cu ft", "Cubic yards": "8.39 yd³", "Estimated weight": "11.90 tons" }],
+  ["driveway-area-calculator", "driveway-gravel-calculator", { length: 618, width: 1, depth: 6 }, ["about 17.84 tons", "<td>339.90 cu ft</td><td>12.59 yd³</td>"], { "Order volume with 10% waste": "339.90 cu ft", "Cubic yards": "12.59 yd³", "Estimated weight": "17.84 tons" }],
+];
+
+for (const [page, key, overrides, phrases, expected] of crossCases) {
+  test(`${page} quotes ${key} ${JSON.stringify(overrides)} correctly`, () => {
+    const results = run(key, overrides);
+    for (const [label, value] of Object.entries(expected)) assert.equal(results[label], value, `${key}: ${label}`);
+    const html = pageText(page);
+    for (const phrase of phrases) assert.ok(html.includes(phrase), `${page} should mention "${phrase}"`);
   });
 }

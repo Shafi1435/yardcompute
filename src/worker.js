@@ -47,6 +47,7 @@ const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
   <url><loc>https://yardcompute.com/concrete-calculators/concrete-patio-calculator/</loc></url>
   <url><loc>https://yardcompute.com/concrete-calculators/concrete-column-calculator/</loc></url>
   <url><loc>https://yardcompute.com/concrete-calculators/concrete-driveway-calculator/</loc></url>
+  <url><loc>https://yardcompute.com/concrete-calculators/driveway-area-calculator/</loc></url>
   <url><loc>https://yardcompute.com/gravel-calculators/gravel-tonnage-calculator/</loc></url>
   <url><loc>https://yardcompute.com/gravel-calculators/river-rock-calculator/</loc></url>
   <url><loc>https://yardcompute.com/gravel-calculators/french-drain-gravel-calculator/</loc></url>

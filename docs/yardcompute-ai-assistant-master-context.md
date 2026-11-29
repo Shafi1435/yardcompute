@@ -87,6 +87,17 @@ PENDING:
 - Next runs: embeddable widget (fence post spacing first), then quick-answer boxes; remaining demand candidates: driveway area calculator (24), gate cost calculator (24), sandbag calculator (18).
 - Dec GSC export: check impressions for /deck-calculators/deck-size-calculator/ and /guides/measure-concrete-thickness/.
 
+## Change log — 2026-11-29 (weekly maintenance run, scheduled task)
+DONE:
+- Health check: 85/85 tests passed before changes; 0 broken internal links across 85 pages; sitemap (src/worker.js + public/sitemap.xml) matched all pages; titles and descriptions unique. Nothing needed fixing.
+- Pinterest: 5 new pins (numbers computed from app.js configs), all on pages not pinned before: fence-post-concrete-bags-by-post-count (fence, fence post concrete calculator), deck-size-area-railing-chart (deck, deck size calculator), concrete-patio-yards-by-size (concrete, concrete patio calculator), polymeric-sand-bags-chart (pavers, polymeric sand calculator), topsoil-cubic-yards-chart (lawn, topsoil calculator). 21 pins total.
+- New calculator /concrete-calculators/driveway-area-calculator/ (GSC demand: "driveway area calculator", 24 impr): main strip + straight-flared apron (two triangles), total sq ft and sq yd, edge length of both sides (for forms/edging); common driveway sizes table, area-to-materials table (concrete 4/5/6 in and gravel 4/6 in, quoted from the concrete driveway and driveway gravel calculators), parking pad / turnaround / curved driveway method, curb-cut permit note. Config in app.js (52 configs; smoke test count updated), sitemap entry (worker.js + sitemap.xml), Concrete hub card, homepage Concrete list (8 calculators), related links from the Concrete Driveway and Driveway Gravel calculators. 19 example/cross-calculator tests added (104 tests). Checked in a headless browser at 1280 and 390 px (results, reset, no horizontal scroll).
+- Embeddable widget: NOT started this run (content slot went to the driveway area calculator).
+
+PENDING:
+- Next runs: embeddable widget (fence post spacing first), then quick-answer boxes; remaining demand candidates: gate cost calculator (24), sandbag calculator (18).
+- Dec GSC export: check impressions for the deck size calculator, driveway area calculator and measure-concrete-thickness guide.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).
@@ -136,7 +147,7 @@ Embeddable calculator widget for organic backlinks. Build it across the next wee
 ## Current site scale
 - About 50 calculators.
 - 7 categories.
-- 20 guides (85 pages in the sitemap as of 2026-11-22; 51 calculators).
+- 20 guides (86 pages in the sitemap as of 2026-11-29; 52 calculators).
 - Key routes include home, about, contact, privacy-policy, terms, disclaimer, calculator category hubs, calculator pages, and guides.
 - Technical SEO has generally been audited as good: canonicals, titles/descriptions, schema, sitemap/robots, and noindex issues were checked.
 - Site-wide OG/social image injection exists in src/worker.js.

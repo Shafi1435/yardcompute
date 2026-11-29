@@ -765,6 +765,251 @@
     ]
    ],
    "note": "Gravel density varies by stone type. Ask your supplier for its weight per cubic yard."
+  },
+  {
+   "id": "fence-post-concrete-bags-by-post-count",
+   "board": "fence",
+   "date": "2026-11-29",
+   "link": "https://yardcompute.com/fence-calculators/fence-post-concrete-calculator/",
+   "title": "How Many Bags of Concrete per Fence Post? Chart by Post Count",
+   "description": "How many 80-lb bags of concrete do you need to set fence posts? See concrete volume and bag counts for 5 to 30 posts in 12 in wide, 24 in deep holes, then use the free fence post concrete calculator.",
+   "kicker": "Fence post concrete",
+   "heading": "How Many Concrete Bags for My Fence Posts?",
+   "sub": "12 in wide x 24 in deep holes, 80-lb bags (0.60 cu ft each).",
+   "columns": [
+    "Posts",
+    "Concrete",
+    "80-lb bags"
+   ],
+   "rows": [
+    [
+     "5 posts",
+     "7.85 cu ft",
+     "14 bags"
+    ],
+    [
+     "10 posts",
+     "15.71 cu ft",
+     "27 bags"
+    ],
+    [
+     "15 posts",
+     "23.56 cu ft",
+     "40 bags"
+    ],
+    [
+     "20 posts",
+     "31.42 cu ft",
+     "53 bags"
+    ],
+    [
+     "25 posts",
+     "39.27 cu ft",
+     "66 bags"
+    ],
+    [
+     "30 posts",
+     "47.12 cu ft",
+     "79 bags"
+    ]
+   ],
+   "note": "Hole size depends on post size, soil and frost depth. Check local code and the bag label yield."
+  },
+  {
+   "id": "deck-size-area-railing-chart",
+   "board": "deck",
+   "date": "2026-11-29",
+   "link": "https://yardcompute.com/deck-calculators/deck-size-calculator/",
+   "title": "Common Deck Sizes: Square Feet and Railing Length Chart",
+   "description": "What size deck do you need? Compare square footage and open-side railing length for common attached deck sizes from 10 x 10 to 20 x 16 ft, then try the free deck size calculator.",
+   "kicker": "Deck size",
+   "heading": "How Big Is a 12 x 12, 16 x 12 or 20 x 16 Deck?",
+   "sub": "Attached deck: length along the house x depth out from it.",
+   "columns": [
+    "Deck size",
+    "Area",
+    "Open sides"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "100.00 sq ft",
+     "30.0 ft"
+    ],
+    [
+     "12 x 12 ft",
+     "144.00 sq ft",
+     "36.0 ft"
+    ],
+    [
+     "16 x 12 ft",
+     "192.00 sq ft",
+     "40.0 ft"
+    ],
+    [
+     "20 x 12 ft",
+     "240.00 sq ft",
+     "44.0 ft"
+    ],
+    [
+     "16 x 16 ft",
+     "256.00 sq ft",
+     "48.0 ft"
+    ],
+    [
+     "20 x 16 ft",
+     "320.00 sq ft",
+     "52.0 ft"
+    ]
+   ],
+   "note": "Open sides = length + 2 x depth, before subtracting stair openings. Decks over 30 in high need a guardrail."
+  },
+  {
+   "id": "concrete-patio-yards-by-size",
+   "board": "concrete",
+   "date": "2026-11-29",
+   "link": "https://yardcompute.com/concrete-calculators/concrete-patio-calculator/",
+   "title": "How Much Concrete for a Patio? Cubic Yards by Patio Size",
+   "description": "How many cubic yards of concrete do you need for a 4 inch patio slab? See order volumes for common patio sizes with 10% extra, then use the free concrete patio calculator.",
+   "kicker": "Concrete patio",
+   "heading": "How Much Concrete for My Patio Slab?",
+   "sub": "4 in thick slab, 10% extra included.",
+   "columns": [
+    "Patio size",
+    "Cubic feet",
+    "Cubic yards"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "36.67 cu ft",
+     "1.36 yd³"
+    ],
+    [
+     "12 x 12 ft",
+     "52.80 cu ft",
+     "1.96 yd³"
+    ],
+    [
+     "16 x 16 ft",
+     "93.87 cu ft",
+     "3.48 yd³"
+    ],
+    [
+     "20 x 12 ft",
+     "88.00 cu ft",
+     "3.26 yd³"
+    ],
+    [
+     "20 x 20 ft",
+     "146.67 cu ft",
+     "5.43 yd³"
+    ],
+    [
+     "24 x 24 ft",
+     "211.20 cu ft",
+     "7.82 yd³"
+    ]
+   ],
+   "note": "Ready-mix is usually sold by the cubic yard. Ask your supplier about minimum orders."
+  },
+  {
+   "id": "polymeric-sand-bags-chart",
+   "board": "pavers",
+   "date": "2026-11-29",
+   "link": "https://yardcompute.com/paver-calculators/polymeric-sand-calculator/",
+   "title": "How Many Bags of Polymeric Sand Do I Need? Chart by Patio Area",
+   "description": "How many bags of polymeric sand for a paver patio? See bag counts for 100 to 600 sq ft at 50 sq ft per bag with 10% extra, then use the free polymeric sand calculator with your bag's coverage.",
+   "kicker": "Polymeric sand",
+   "heading": "How Many Bags of Polymeric Sand Do I Need?",
+   "sub": "50 sq ft coverage per bag, 10% extra included.",
+   "columns": [
+    "Paver area",
+    "Base bags",
+    "Bags to order"
+   ],
+   "rows": [
+    [
+     "100 sq ft",
+     "2 bags",
+     "3 bags"
+    ],
+    [
+     "200 sq ft",
+     "4 bags",
+     "5 bags"
+    ],
+    [
+     "300 sq ft",
+     "6 bags",
+     "7 bags"
+    ],
+    [
+     "400 sq ft",
+     "8 bags",
+     "9 bags"
+    ],
+    [
+     "500 sq ft",
+     "10 bags",
+     "11 bags"
+    ],
+    [
+     "600 sq ft",
+     "12 bags",
+     "14 bags"
+    ]
+   ],
+   "note": "Coverage varies a lot with joint width and paver size. Use the coverage printed on your bag."
+  },
+  {
+   "id": "topsoil-cubic-yards-chart",
+   "board": "lawn",
+   "date": "2026-11-29",
+   "link": "https://yardcompute.com/landscaping-calculators/topsoil-calculator/",
+   "title": "How Much Topsoil Do I Need? Cubic Yards Chart for 4 Inches",
+   "description": "How many cubic yards of topsoil to spread 4 inches deep? See volumes for common yard and bed sizes with 10% extra, then use the free topsoil calculator for your own area and depth.",
+   "kicker": "Topsoil",
+   "heading": "How Much Topsoil Do I Need for 4 Inches?",
+   "sub": "4 in deep, 10% extra included.",
+   "columns": [
+    "Area",
+    "Cubic feet",
+    "Cubic yards"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "36.67 cu ft",
+     "1.36 yd³"
+    ],
+    [
+     "20 x 10 ft",
+     "73.33 cu ft",
+     "2.72 yd³"
+    ],
+    [
+     "20 x 20 ft",
+     "146.67 cu ft",
+     "5.43 yd³"
+    ],
+    [
+     "30 x 20 ft",
+     "220.00 cu ft",
+     "8.15 yd³"
+    ],
+    [
+     "40 x 30 ft",
+     "440.00 cu ft",
+     "16.30 yd³"
+    ],
+    [
+     "50 x 50 ft",
+     "916.67 cu ft",
+     "33.95 yd³"
+    ]
+   ],
+   "note": "Loose topsoil settles after spreading. Bulk topsoil is usually sold by the cubic yard."
   }
  ]
 }
