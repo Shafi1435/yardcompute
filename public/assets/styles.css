@@ -14,3 +14,6 @@ html{overflow-x:hidden}button,input,select{font-size:16px}button,.btn{min-height
 /* Footer branding */
 .footer-brand{display:inline-flex;align-items:center;margin-bottom:8px;background:transparent;border-radius:0;padding:0}.footer-brand img{display:block;width:180px;height:auto}.footer-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin:16px 0}.footer-links a{font-weight:600;margin-left:0}.footer-note{max-width:760px;color:#d7e0e7;font-size:.9rem;margin-top:18px}@media(max-width:560px){.footer-brand img{width:156px}.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}.footer-note{font-size:.85rem}}
 .content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:14px 0 22px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:.95rem}.content th,.content td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.content th{background:var(--accent);font-weight:700}.content tbody tr:last-child td{border-bottom:0}
+
+/* Quick answer box (2026-11-29) */
+.quick-answer{background:var(--accent);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:16px 20px;margin:0 0 24px}.quick-answer h2{font-size:1.05rem;margin:0 0 6px;color:var(--brand-dark)}.quick-answer p{margin:0}
