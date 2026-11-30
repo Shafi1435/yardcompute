@@ -152,8 +152,22 @@ function filterCards(){
     document.querySelectorAll("[data-card]").forEach(x=>x.hidden=!x.innerText.toLowerCase().includes(v));
   });
 }
+function initCopyButtons(){
+  document.querySelectorAll("[data-copy]").forEach(b=>{
+    b.addEventListener("click",async()=>{
+      const t=document.getElementById(b.dataset.copy);
+      if(!t)return;
+      const label=b.textContent;
+      try{await navigator.clipboard.writeText(t.value||t.textContent);}catch{t.select&&t.select();document.execCommand&&document.execCommand("copy");}
+      b.textContent="Copied!";
+      setTimeout(()=>b.textContent=label,1400);
+    });
+  });
+}
 document.addEventListener("DOMContentLoaded",()=>{
-  initAnalytics();
+  // Embedded calculators run on other people's sites: no analytics there.
+  if(!document.body.dataset.embed)initAnalytics();
   initCalculator();
   filterCards();
+  initCopyButtons();
 });

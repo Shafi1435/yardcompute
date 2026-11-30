@@ -145,8 +145,14 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-    headers.set("X-Frame-Options", "DENY");
-    headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self';");
+    if (pathname.startsWith("/embed/")) {
+      // Embeddable calculators: any site may frame them; keep them out of search results.
+      headers.set("Content-Security-Policy", "frame-ancestors *; object-src 'none'; base-uri 'self';");
+      headers.set("X-Robots-Tag", "noindex, follow");
+    } else {
+      headers.set("X-Frame-Options", "DENY");
+      headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self';");
+    }
 
     // Page HTML files already contain their own canonical tags.
     // Do not inject another one here, which would create duplicate canonicals.

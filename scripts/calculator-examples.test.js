@@ -23,7 +23,7 @@ function run(key, overrides = {}) {
 }
 
 function pageText(key) {
-  const dir = fs.readdirSync(path.join(__dirname, "..", "public")).find((d) =>
+  const dir = fs.readdirSync(path.join(__dirname, "..", "public")).find((d) => d !== "embed" &&
     fs.existsSync(path.join(__dirname, "..", "public", d, key, "index.html")));
   return fs.readFileSync(path.join(__dirname, "..", "public", dir, key, "index.html"), "utf8");
 }
