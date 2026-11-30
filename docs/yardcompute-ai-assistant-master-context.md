@@ -111,6 +111,21 @@ PENDING:
 - Next runs: rotate through the next striking-distance pages (fence rail calc 24.5, gravel bag calc 22.7, permeable paver calc 17.6, concrete order quantity guide 19.8, post hole concrete guide 28.0) and the high-volume pages at 40–65 (pea gravel, fence post concrete, post hole concrete, retaining wall, concrete footing).
 - Late Dec GSC export: compare the 5 quick-answer pages against the 2026-11-29 numbers.
 
+## Change log — 2026-11-30 (owner session: embeddable widget + outreach)
+DONE:
+- Embeddable calculators (approved project, see "Approved next project") for 8 calculators: fence post spacing, grass seed, paver, concrete bag, gravel, pea gravel, fence post concrete, polymeric sand.
+  - public/embed/<key>/index.html: bare calculator, meta robots noindex + X-Robots-Tag noindex, no canonical, not in the sitemap, no analytics (app.js skips initAnalytics when body has data-embed), visible "Free calculator by YardCompute" link to the full page.
+  - "Embed this calculator" box on each full calculator page (between <!--embed-box--> markers, before the disclaimer) with a copy button; the snippet is an <iframe> plus a plain credit link outside the iframe (brand anchor "YardCompute"; never require keyword anchors).
+  - src/worker.js: /embed/ paths allow framing (CSP frame-ancestors *, no X-Frame-Options); every other path keeps X-Frame-Options DENY and frame-ancestors 'none'.
+  - Generator: scripts/embed/embeds.json + scripts/embed/build.py; iframe heights measured with scripts/embed/measure.js (Playwright, phone width). To add a calculator: add to embeds.json, build, measure, build, test.
+  - scripts/embed.test.js (11 tests, incl. worker header test); calculator-examples pageText() now skips public/embed. 128 tests.
+- Outreach research: 15 verified backlink targets and email drafts saved in the Project doc claude/yardcompute-outreach.md. The owner sends the emails himself from contact@yardcompute.com; Claude never contacts sites, posts, or buys links.
+
+PENDING:
+- Add embeds for more calculators when useful (fence picket, fence panel, deck board, mulch, topsoil, driveway gravel, paver base & sand).
+- Optional later: auto-resize script for iframes (postMessage) so the embed height fits desktop widths too.
+- Owner: send outreach emails (rows 1–4 first) and track replies in the outreach doc.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).
@@ -150,7 +165,7 @@ Features competitors have that we lack (build in this order, one per weekly run,
 8. Long-tail answer pages only where GSC shows demand (e.g. "how many 16x16 pavers for a 10x10 patio"): one strong page per cluster, never many thin variants.
 Do not copy competitor text, invent credentials or "reviewed by P.E." bylines, or add fake ratings.
 
-### Approved next project (owner said yes on 2026-11-15)
+### Approved next project (owner said yes on 2026-11-15) — STARTED 2026-11-30 (8 calculators live, see change log)
 Embeddable calculator widget for organic backlinks. Build it across the next weekly runs, one calculator at a time, starting with the most visited ones (fence post spacing, grass seed, paver, concrete bag, gravel):
 - A lightweight embed page per calculator (e.g. /embed/<calculator>/) that reuses app.js configs, has no site header/footer, is noindex, and shows a visible "Powered by YardCompute" link back to the full calculator page.
 - An "Embed this calculator" box on the calculator page with a copy-paste <iframe> snippet.
