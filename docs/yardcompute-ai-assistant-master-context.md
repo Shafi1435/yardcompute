@@ -126,6 +126,21 @@ PENDING:
 - Optional later: auto-resize script for iframes (postMessage) so the embed height fits desktop widths too.
 - Owner: send outreach emails (rows 1–4 first) and track replies in the outreach doc.
 
+## Change log — 2026-12-06 (weekly maintenance run, scheduled task)
+DONE:
+- Health check: 128/128 tests passed before changes; 0 broken internal links across 86 indexable pages (+8 noindex embeds); sitemap in src/worker.js and public/sitemap.xml matched all pages; titles and descriptions unique. Nothing needed fixing.
+- Pinterest: 5 new pins (numbers computed from app.js configs), all on pages not pinned before: fence-rails-by-fence-length (fence, fence rail calculator), deck-joists-by-deck-width (deck, deck joist spacing calculator), concrete-footing-bags-by-diameter (concrete, concrete footing calculator, 175 GSC impr), paver-sand-by-patio-size (pavers, paver sand calculator, "paver sand calculator" pos 36), pea-gravel-tons-by-area (lawn, pea gravel calculator, 315 impr). 26 pins total.
+- Ranking work (rotation): pages improved this run = /fence-calculators/fence-rail-calculator/ (37 impr, pos 24.5) and /guides/post-hole-concrete-calculation/ (25 impr, pos 28.0).
+  - Fence rail calculator: new title "Fence Rail Calculator: How Many 2x4 Rails Do I Need?" and meta with the 100 ft example; quick-answer box (13 sections, 39 rails / 43 with extra; 26 / 29 with 2 rails); rails-by-fence-length table (50–300 ft, 2 and 3 rails, 8 ft spacing) plus 6 ft spacing example; FAQs on rail lumber size, rail length, and "how many 2x4s for a 100 ft fence". Links added from privacy fence materials, fence material calculator, fence material guide and fence gate calculator.
+  - Post hole concrete guide: new title "How Much Concrete per Post Hole? Chart, Formula and Bags" (H1, Article headline, meta updated); quick-answer box (12 x 24 in hole = 1.57 cu ft, 1.73 with extra, 3 x 80-lb bags; 10 x 24 in = 2 bags; four holes 6.91 cu ft / 12 bags); per-hole chart (8x24 to 12x48 in) from the post hole concrete calculator; post displacement (4x4 takes about 0.17 cu ft) and gravel-base notes; hole size rule of thumb with local-code caveat; FAQs on bags per hole and bags for 10 holes; more related links. Links added from fence post concrete calculator, fence post concrete guide and concrete bag calculator.
+  - 7 new tests cover every new figure (quick answers, both tables, FAQ numbers, post displacement).
+- Embeddable widget: added fence panel and fence picket calculators (10 embeds total), heights measured with scripts/embed/measure.js. 137 tests.
+
+PENDING:
+- Next ranking runs (not improved in the last 3 runs): gravel bag calc (22.7), permeable paver calc (17.6), concrete order quantity guide (19.8), fence calculator (7.5); then high-volume pages at 40–65 (pea gravel, fence post concrete, post hole concrete calc, retaining wall, concrete footing).
+- Embeds still to add when useful: deck board, mulch, topsoil, driveway gravel, paver base & sand.
+- Late Dec GSC export: compare quick-answer pages (2026-11-29 and 2026-12-06 batches) and new pages.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).

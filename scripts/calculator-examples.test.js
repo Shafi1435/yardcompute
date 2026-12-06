@@ -177,6 +177,12 @@ const quickAnswerCases = [
   ["guides/fence-post-spacing", "fence-post-spacing-calculator", {}, { "Posts": "14 posts", "Fence bays": "13 bays", "Adjusted spacing": "7.69 ft" }, ["<strong>13 sections and 14 posts</strong>", "<strong>7.69 ft</strong>"]],
   ["fence-calculators/fence-panel-calculator", "fence-panel-calculator", {}, { "Fence panels": "13 panels", "Panels to order": "15 panels", "Posts": "14 posts" }, ["<strong>13 panels and 14 posts</strong> (15 panels"]],
   ["fence-calculators/fence-panel-calculator", "fence-panel-calculator", { panel: 6 }, { "Fence panels": "17 panels", "Panels to order": "19 panels", "Posts": "18 posts" }, ["<strong>17 panels and 18 posts</strong> (19 panels"]],
+  // 2026-12-06 ranking run
+  ["fence-calculators/fence-rail-calculator", "fence-rail-calculator", {}, { "Fence sections": "13 sections", "Rails without waste": "39 rails", "Rails to order": "43 rails" }, ["<strong>13 sections</strong>", "<strong>39 rails</strong> (<strong>43</strong>"]],
+  ["fence-calculators/fence-rail-calculator", "fence-rail-calculator", { rails: 2 }, { "Rails without waste": "26 rails", "Rails to order": "29 rails" }, ["<strong>26 rails</strong> (<strong>29</strong>"]],
+  ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", { posts: 1 }, { "Concrete": "1.57 cu ft", "With 10% waste": "1.73 cu ft", "Approx. 80-lb bags (0.60 cu ft yield)": "3 bags" }, ["<strong>1.57 cu ft</strong>", "<strong>1.73 cu ft</strong>", "<strong>3 bags</strong>"]],
+  ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", { posts: 1, diameter: 10 }, { "Approx. 80-lb bags (0.60 cu ft yield)": "2 bags" }, ["10 × 24 in hole needs about <strong>2 bags</strong>"]],
+  ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", {}, { "With 10% waste": "6.91 cu ft", "Approx. 80-lb bags (0.60 cu ft yield)": "12 bags" }, ["<strong>6.91 cu ft</strong> with extra, about <strong>12 bags</strong>"]],
 ];
 
 for (const [page, key, overrides, expected, phrases] of quickAnswerCases) {
@@ -200,4 +206,42 @@ test("singular units read correctly", () => {
   assert.equal(run("fence-post-spacing-calculator", { length: 8 })["Fence bays"], "1 bay");
   assert.equal(run("driveway-gravel-calculator")["Approx. truckloads"], "1 load");
   assert.equal(run("driveway-gravel-calculator", { length: 100 })["Approx. truckloads"], "3 loads");
+});
+
+// 2026-12-06: tables and FAQ figures on the fence rail calculator and post hole concrete guide.
+test("fence rail calculator table matches the calculator", () => {
+  const html = pageText("fence-rail-calculator");
+  for (const length of [50, 100, 150, 200, 300]) {
+    const two = run("fence-rail-calculator", { length, rails: 2 });
+    const three = run("fence-rail-calculator", { length, rails: 3 });
+    const n = (s) => s.split(" ")[0];
+    const row = `<tr><td>${length} ft</td><td>${n(two["Fence sections"])}</td><td>${n(two["Rails without waste"])} rails (${n(two["Rails to order"])})</td><td>${n(three["Rails without waste"])} rails (${n(three["Rails to order"])})</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  const six = run("fence-rail-calculator", { spacing: 6 });
+  assert.equal(six["Fence sections"], "17 sections");
+  assert.equal(six["Rails without waste"], "51 rails");
+  assert.equal(six["Rails to order"], "57 rails");
+  assert.ok(html.includes("17 sections and needs 51 rails with 3 per section (57 with 10% extra)"));
+});
+
+test("post hole concrete guide chart and FAQs match the calculator", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "post-hole-concrete-calculation", "index.html"), "utf8");
+  for (const [diameter, depth] of [[8, 24], [10, 24], [10, 30], [12, 24], [12, 36], [12, 48]]) {
+    const r = run("post-hole-concrete-calculator", { posts: 1, diameter, depth });
+    const row = `<tr><td>${diameter} × ${depth} in</td><td>${r["Concrete"]}</td><td>${r["With 10% waste"]}</td><td>${r["Approx. 80-lb bags (0.60 cu ft yield)"]}</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  const ten = run("post-hole-concrete-calculator", { posts: 10 });
+  assert.equal(ten["Concrete"], "15.71 cu ft");
+  assert.equal(ten["With 10% waste"], "17.28 cu ft");
+  assert.equal(ten["Approx. 80-lb bags (0.60 cu ft yield)"], "29 bags");
+  assert.ok(html.includes("about 15.71 cu ft, or 17.28 cu ft with 10% extra. At 0.60 cu ft per 80-lb bag that is about 29 bags"));
+  // A 4x4 post (3.5 x 3.5 in) 24 in deep displaces about 0.17 cu ft of a 12 x 24 in hole.
+  const post = (3.5 * 3.5 * 24) / 1728;
+  const hole = Number(run("post-hole-concrete-calculator", { posts: 1 })["Concrete"].split(" ")[0]);
+  assert.equal(post.toFixed(2), "0.17");
+  assert.equal((Math.PI * 0.25 * 2 - post).toFixed(2), "1.40");
+  assert.equal(hole, 1.57);
+  assert.ok(html.includes("takes up about 0.17 cu ft, so a 12 × 24 in hole needs about 1.40 cu ft around the post instead of 1.57 cu ft"));
 });
