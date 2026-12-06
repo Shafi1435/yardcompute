@@ -30,5 +30,13 @@
   "polymeric-sand-calculator": {
     "path": "/paver-calculators/polymeric-sand-calculator/",
     "height": 770
+  },
+  "fence-panel-calculator": {
+    "path": "/fence-calculators/fence-panel-calculator/",
+    "height": 770
+  },
+  "fence-picket-calculator": {
+    "path": "/fence-calculators/fence-picket-calculator/",
+    "height": 910
   }
 }

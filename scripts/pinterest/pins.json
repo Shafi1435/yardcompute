@@ -1010,6 +1010,241 @@
     ]
    ],
    "note": "Loose topsoil settles after spreading. Bulk topsoil is usually sold by the cubic yard."
+  },
+  {
+   "id": "fence-rails-by-fence-length",
+   "board": "fence",
+   "date": "2026-12-06",
+   "link": "https://yardcompute.com/fence-calculators/fence-rail-calculator/",
+   "title": "How Many Fence Rails Do I Need? 2x4 Rail Chart by Fence Length",
+   "description": "How many 2x4 rails does a wood fence need? See rail counts for 50 to 300 ft fences with posts 8 ft apart, then use the free fence rail calculator for your own length and spacing.",
+   "kicker": "Fence rails",
+   "heading": "How Many Fence Rails Do I Need?",
+   "sub": "Posts 8 ft apart, 10% extra included.",
+   "columns": [
+    "Fence length",
+    "2 rails/section",
+    "3 rails/section"
+   ],
+   "rows": [
+    [
+     "50 ft",
+     "16 rails",
+     "24 rails"
+    ],
+    [
+     "100 ft",
+     "29 rails",
+     "43 rails"
+    ],
+    [
+     "150 ft",
+     "42 rails",
+     "63 rails"
+    ],
+    [
+     "200 ft",
+     "55 rails",
+     "83 rails"
+    ],
+    [
+     "300 ft",
+     "84 rails",
+     "126 rails"
+    ]
+   ],
+   "note": "Count gates separately. Rail counts vary with corners, slopes and fence design."
+  },
+  {
+   "id": "deck-joists-by-deck-width",
+   "board": "deck",
+   "date": "2026-12-06",
+   "link": "https://yardcompute.com/deck-calculators/deck-joist-spacing-calculator/",
+   "title": "How Many Joists for a Deck? Joist Count Chart at 16 Inches On Center",
+   "description": "How many joists does a deck need at 16 in on center? See joist counts and even spacing for 8 to 20 ft wide decks, then try the free deck joist spacing calculator.",
+   "kicker": "Deck joists",
+   "heading": "How Many Joists Does My Deck Need?",
+   "sub": "Target spacing 16 in on center.",
+   "columns": [
+    "Deck width",
+    "Joists",
+    "Even spacing"
+   ],
+   "rows": [
+    [
+     "8 ft",
+     "7 joists",
+     "16.00 in"
+    ],
+    [
+     "10 ft",
+     "9 joists",
+     "15.00 in"
+    ],
+    [
+     "12 ft",
+     "10 joists",
+     "16.00 in"
+    ],
+    [
+     "14 ft",
+     "12 joists",
+     "15.27 in"
+    ],
+    [
+     "16 ft",
+     "13 joists",
+     "16.00 in"
+    ],
+    [
+     "20 ft",
+     "16 joists",
+     "16.00 in"
+    ]
+   ],
+   "note": "Check joist size and span against your local code or a span table."
+  },
+  {
+   "id": "concrete-footing-bags-by-diameter",
+   "board": "concrete",
+   "date": "2026-12-06",
+   "link": "https://yardcompute.com/concrete-calculators/concrete-footing-calculator/",
+   "title": "How Much Concrete per Footing? Bags Chart for 36 Inch Deep Footings",
+   "description": "How many bags of concrete for one round footing 36 in deep? See volume and 80-lb bags for 8 to 24 in diameters, then use the free concrete footing calculator.",
+   "kicker": "Concrete footings",
+   "heading": "How Much Concrete per Footing?",
+   "sub": "One round footing, 36 in deep, 10% extra.",
+   "columns": [
+    "Diameter",
+    "Concrete",
+    "80-lb bags"
+   ],
+   "rows": [
+    [
+     "8 in",
+     "1.15 cu ft",
+     "2 bags"
+    ],
+    [
+     "10 in",
+     "1.80 cu ft",
+     "3 bags"
+    ],
+    [
+     "12 in",
+     "2.59 cu ft",
+     "5 bags"
+    ],
+    [
+     "16 in",
+     "4.61 cu ft",
+     "8 bags"
+    ],
+    [
+     "18 in",
+     "5.83 cu ft",
+     "10 bags"
+    ],
+    [
+     "24 in",
+     "10.37 cu ft",
+     "18 bags"
+    ]
+   ],
+   "note": "Bags assume 0.60 cu ft per 80-lb bag. Check the yield on your bag and local footing rules."
+  },
+  {
+   "id": "paver-sand-by-patio-size",
+   "board": "pavers",
+   "date": "2026-12-06",
+   "link": "https://yardcompute.com/paver-calculators/paver-sand-calculator/",
+   "title": "How Much Paver Sand Do I Need? Bedding Sand Chart for a 1 Inch Layer",
+   "description": "How much bedding sand for a paver patio? See cubic feet and cubic yards of sand at 1 in deep for common patio sizes, then use the free paver sand calculator.",
+   "kicker": "Paver sand",
+   "heading": "How Much Paver Sand Do I Need?",
+   "sub": "1 in bedding layer, 10% extra included.",
+   "columns": [
+    "Patio",
+    "Sand",
+    "Cubic yards"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "9.17 cu ft",
+     "0.34 yd³"
+    ],
+    [
+     "12 x 12 ft",
+     "13.20 cu ft",
+     "0.49 yd³"
+    ],
+    [
+     "20 x 10 ft",
+     "18.33 cu ft",
+     "0.68 yd³"
+    ],
+    [
+     "20 x 12 ft",
+     "22.00 cu ft",
+     "0.81 yd³"
+    ],
+    [
+     "20 x 20 ft",
+     "36.67 cu ft",
+     "1.36 yd³"
+    ],
+    [
+     "30 x 20 ft",
+     "55.00 cu ft",
+     "2.04 yd³"
+    ]
+   ],
+   "note": "This is bedding sand under pavers, not joint sand. Add a gravel base below it."
+  },
+  {
+   "id": "pea-gravel-tons-by-area",
+   "board": "lawn",
+   "date": "2026-12-06",
+   "link": "https://yardcompute.com/gravel-calculators/pea-gravel-calculator/",
+   "title": "How Much Pea Gravel Do I Need? Tons Chart for 2 Inches Deep",
+   "description": "How much pea gravel for a path or patio? See cubic yards and tons at 2 in deep for common sizes, then use the free pea gravel calculator with your own supplier price.",
+   "kicker": "Pea gravel",
+   "heading": "How Much Pea Gravel Do I Need?",
+   "sub": "2 in deep, 105 lb/cu ft, 10% extra.",
+   "columns": [
+    "Area",
+    "Cubic yards",
+    "Tons"
+   ],
+   "rows": [
+    [
+     "10 x 4 ft",
+     "0.27 yd³",
+     "0.39 tons"
+    ],
+    [
+     "10 x 10 ft",
+     "0.68 yd³",
+     "0.96 tons"
+    ],
+    [
+     "20 x 10 ft",
+     "1.36 yd³",
+     "1.93 tons"
+    ],
+    [
+     "20 x 20 ft",
+     "2.72 yd³",
+     "3.85 tons"
+    ],
+    [
+     "30 x 20 ft",
+     "4.07 yd³",
+     "5.78 tons"
+    ]
+   ],
+   "note": "Weight depends on the stone. Ask your supplier for their density and price per ton."
   }
  ]
 }
