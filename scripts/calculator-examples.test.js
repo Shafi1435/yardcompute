@@ -183,6 +183,13 @@ const quickAnswerCases = [
   ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", { posts: 1 }, { "Concrete": "1.57 cu ft", "With 10% waste": "1.73 cu ft", "Approx. 80-lb bags (0.60 cu ft yield)": "3 bags" }, ["<strong>1.57 cu ft</strong>", "<strong>1.73 cu ft</strong>", "<strong>3 bags</strong>"]],
   ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", { posts: 1, diameter: 10 }, { "Approx. 80-lb bags (0.60 cu ft yield)": "2 bags" }, ["10 × 24 in hole needs about <strong>2 bags</strong>"]],
   ["guides/post-hole-concrete-calculation", "post-hole-concrete-calculator", {}, { "With 10% waste": "6.91 cu ft", "Approx. 80-lb bags (0.60 cu ft yield)": "12 bags" }, ["<strong>6.91 cu ft</strong> with extra, about <strong>12 bags</strong>"]],
+  // 2026-12-13 ranking run
+  ["gravel-calculators/gravel-bag-calculator", "gravel-bag-calculator", { length: 10, width: 10 }, { "Volume with waste": "27.50 cu ft", "Bags to order": "55 bags" }, ["<strong>27.50 cu ft</strong>", "<strong>55 bags</strong> of 0.5 cu ft"]],
+  ["gravel-calculators/gravel-bag-calculator", "gravel-bag-calculator", { length: 10, width: 10, bagYield: 1 }, { "Bags to order": "28 bags" }, ["<strong>28 bags</strong> of 1 cu ft"]],
+  ["gravel-calculators/gravel-bag-calculator", "gravel-bag-calculator", { length: 10, width: 10, depth: 2 }, { "Bags to order": "37 bags" }, ["<strong>37 bags</strong> of 0.5 cu ft"]],
+  ["gravel-calculators/gravel-bag-calculator", "gravel-bag-calculator", { length: 27, width: 1, depth: 12, waste: 0 }, { "Cubic yards": "1.00 yd³", "Bags to order": "54 bags" }, ["<strong>54</strong> half-cubic-foot bags"]],
+  ["paver-calculators/permeable-paver-calculator", "permeable-paver-calculator", {}, { "Project area": "240.00 sq ft", "Pavers to order": "1056 pavers", "Base aggregate volume": "176.00 cu ft", "Base aggregate": "6.52 yd³" }, ["<strong>1,056 pavers</strong>", "<strong>176 cu ft</strong> (<strong>6.52 cubic yards</strong>)"]],
+  ["paver-calculators/permeable-paver-calculator", "permeable-paver-calculator", { paverLength: 8, paverWidth: 4 }, { "Pavers to order": "1188 pavers" }, ["<strong>1,188 pavers</strong>"]],
 ];
 
 for (const [page, key, overrides, expected, phrases] of quickAnswerCases) {
@@ -244,4 +251,67 @@ test("post hole concrete guide chart and FAQs match the calculator", () => {
   assert.equal((Math.PI * 0.25 * 2 - post).toFixed(2), "1.40");
   assert.equal(hole, 1.57);
   assert.ok(html.includes("takes up about 0.17 cu ft, so a 12 × 24 in hole needs about 1.40 cu ft around the post instead of 1.57 cu ft"));
+});
+
+// 2026-12-13: tables, coverage and FAQ figures on the gravel bag and permeable paver calculators.
+test("gravel bag calculator table, coverage and FAQs match the calculator", () => {
+  const html = pageText("gravel-bag-calculator");
+  const n = (r) => r["Bags to order"].split(" ")[0];
+  for (const [label, length, width] of [["5 × 5 ft", 5, 5], ["10 × 5 ft", 10, 5], ["3 × 25 ft path", 3, 25], ["10 × 10 ft", 10, 10], ["4 × 30 ft path", 4, 30], ["20 × 10 ft", 20, 10]]) {
+    const cells = [2, 3, 4].map((depth) => n(run("gravel-bag-calculator", { length, width, depth })));
+    const row = `<tr><td>${label} (${length * width} sq ft)</td><td>${cells[0]}</td><td>${cells[1]}</td><td>${cells[2]}</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+    // "halve and round up" for 1 cu ft bags must agree with the calculator.
+    for (const depth of [2, 3, 4]) {
+      const half = Number(n(run("gravel-bag-calculator", { length, width, depth })));
+      assert.equal(Number(n(run("gravel-bag-calculator", { length, width, depth, bagYield: 1 }))), Math.ceil(half / 2));
+    }
+  }
+  // Coverage of one bag (no waste).
+  assert.equal(run("gravel-bag-calculator", { length: 3, width: 1, depth: 2, waste: 0 })["Volume with waste"], "0.50 cu ft");
+  assert.equal(run("gravel-bag-calculator", { length: 2, width: 1, depth: 3, waste: 0 })["Volume with waste"], "0.50 cu ft");
+  assert.equal(run("gravel-bag-calculator", { length: 6, width: 1, depth: 2, waste: 0, bagYield: 1 })["Bags to order"], "1 bag");
+  assert.equal(run("gravel-bag-calculator", { length: 4, width: 1, depth: 3, waste: 0, bagYield: 1 })["Bags to order"], "1 bag");
+  assert.ok(html.includes("<strong>3 sq ft at 2 in deep</strong> or <strong>2 sq ft at 3 in deep</strong>"));
+  assert.ok(html.includes("about 6 sq ft at 2 in or 4 sq ft at 3 in"));
+  // FAQs
+  assert.equal(run("gravel-bag-calculator", { length: 27, width: 1, depth: 12, waste: 0, bagYield: 1 })["Bags to order"], "27 bags");
+  assert.ok(html.includes("54 bags of 0.5 cu ft or 27 bags of 1 cu ft"));
+  const faq = [2, 3, 4].map((depth) => n(run("gravel-bag-calculator", { length: 10, width: 10, depth })));
+  assert.ok(html.includes(`${faq[0]} bags at 2 in deep, ${faq[1]} bags at 3 in, and ${faq[2]} bags at 4 in`));
+});
+
+test("gravel and concrete bag calculators use singular 'bag'", () => {
+  assert.equal(run("gravel-bag-calculator", { length: 3, width: 1, depth: 2, waste: 0 })["Bags to order"], "1 bag");
+  assert.equal(run("concrete-bag-calculator", { length: 1, width: 1, depth: 1 })["Bags to order"], "1 bag");
+  assert.equal(run("concrete-bag-calculator")["Bags to order"], "62 bags");
+});
+
+test("permeable paver table, layer example and FAQs match the calculator", () => {
+  const html = pageText("permeable-paver-calculator");
+  const y = (r) => r["Base aggregate"];
+  for (const [label, length, width] of [["10 × 10 ft", 10, 10], ["20 × 10 ft", 20, 10], ["20 × 12 ft", 20, 12], ["20 × 15 ft", 20, 15]]) {
+    const cells = [6, 8, 12].map((baseDepth) => y(run("permeable-paver-calculator", { length, width, baseDepth })));
+    const row = `<tr><td>${label} (${length * width} sq ft)</td><td>${cells[0]}</td><td>${cells[1]}</td><td>${cells[2]}</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  const bed = run("permeable-paver-calculator", { baseDepth: 2 });
+  const base = run("permeable-paver-calculator", { baseDepth: 4 });
+  assert.equal(bed["Base aggregate volume"], "44.00 cu ft");
+  assert.equal(bed["Base aggregate"], "1.63 yd³");
+  assert.equal(base["Base aggregate volume"], "88.00 cu ft");
+  assert.equal(base["Base aggregate"], "3.26 yd³");
+  assert.ok(html.includes("<strong>44 cu ft (1.63 cubic yards)</strong>"));
+  assert.ok(html.includes("<strong>88 cu ft (3.26 cubic yards)</strong>"));
+  assert.equal(run("permeable-paver-calculator", { length: 10, width: 10, waste: 0 })["Pavers to order"], "400 pavers");
+  assert.equal(run("permeable-paver-calculator", { length: 10, width: 10, waste: 0, paverLength: 8, paverWidth: 4 })["Pavers to order"], "450 pavers");
+  assert.ok(html.includes("4 per sq ft (400 per 100 sq ft)") && html.includes("4.5 per sq ft (450 per 100 sq ft)"));
+  assert.equal(y(run("permeable-paver-calculator", { length: 10, width: 10, baseDepth: 8 })), "2.72 yd³");
+  assert.equal(y(run("permeable-paver-calculator", { length: 10, width: 10, baseDepth: 12 })), "4.07 yd³");
+  assert.ok(html.includes("100 sq ft needs 2.72 cubic yards of stone with 10% extra; on a 12 in base it needs 4.07 cubic yards"));
+});
+
+test("paver base guide links to the paver base and sand calculator", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "paver-base-sand-calculation", "index.html"), "utf8");
+  assert.ok(html.includes('<a href="/paver-calculators/paver-base-sand-calculator/">Paver Base and Bedding Sand Calculator</a>'));
 });

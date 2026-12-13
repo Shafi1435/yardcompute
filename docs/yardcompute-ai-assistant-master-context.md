@@ -141,6 +141,22 @@ PENDING:
 - Embeds still to add when useful: deck board, mulch, topsoil, driveway gravel, paver base & sand.
 - Late Dec GSC export: compare quick-answer pages (2026-11-29 and 2026-12-06 batches) and new pages.
 
+## Change log — 2026-12-13 (weekly maintenance run, scheduled task)
+DONE:
+- Health check: 137/137 tests passed before changes; 0 broken internal links across 86 indexable pages (+10 noindex embeds); sitemap in src/worker.js and public/sitemap.xml matched all pages; titles and descriptions unique.
+- Fixes: gravel bag and concrete bag calculators showed "1 bags" — now "1 bag" (same pattern as earlier singular fixes). /guides/paver-base-sand-calculation/ linked its "Paver Base and Bedding Sand Calculator" text to the paver calculator — now points to /paver-calculators/paver-base-sand-calculator/.
+- Pinterest: 5 new pins (numbers computed from app.js configs), all on pages not pinned before: fence-pickets-by-fence-length (fence, fence picket calculator), deck-screws-by-deck-size (deck, deck screw calculator), sonotube-concrete-by-diameter (concrete, concrete column calculator), permeable-paver-base-stone-chart (pavers, permeable paver calculator, 14 GSC impr), retaining-wall-blocks-by-length (lawn, retaining wall calculator, 186 impr). 31 pins total.
+- Ranking work (rotation): pages improved this run = /gravel-calculators/gravel-bag-calculator/ (16 impr, pos 22.7) and /paver-calculators/permeable-paver-calculator/ (14 impr, pos 17.6).
+  - Gravel bag calculator: new title "Gravel Bag Calculator: How Many Bags of Gravel Do I Need?" and meta with the 10 x 10 ft example; quick-answer box (10 x 10 ft at 3 in = 27.50 cu ft with extra = 55 bags of 0.5 cu ft or 28 of 1 cu ft; 37 bags at 2 in; 1 cubic yard = 54 half-cubic-foot bags); bags-by-area-and-depth table (25–200 sq ft, 2/3/4 in); "How much does a bag of gravel cover?" section; FAQs on bags per cubic yard and bags for a 10 x 10 area. Links added from pea gravel calculator, gravel tonnage calculator and gravel depth & coverage guide.
+  - Permeable paver calculator: new title "Permeable Paver Calculator: Pavers and Base Stone Needed" and meta with the default example; quick-answer box (240 sq ft, 6 x 6 in pavers, 8 in base = 1,056 pavers and 176 cu ft / 6.52 yd³; 1,188 pavers with 4 x 8 in); base-stone table (100–300 sq ft at 6/8/12 in); "Estimating each stone layer" section (No. 8 bedding / No. 57 base / No. 2 subbase, one calculator run per layer: 2 in = 44 cu ft, 4 in = 88 cu ft); FAQs on pavers per sq ft and base stone for 10 x 10. Links added from paver calculator, paver base & sand calculator, paver edge restraint calculator and paver base & sand guide.
+  - 11 new tests (148 total) cover every new figure, the singular fix and the guide link.
+- Embeddable widget: deck board calculator added (11 embeds), height measured with scripts/embed/measure.js.
+
+PENDING:
+- Next ranking runs (not improved in the last 3 runs): fence calculator (pos 7.5), concrete order quantity guide (19.8); then high-volume pages at 40–65 (pea gravel, fence post concrete, post hole concrete calc, retaining wall, concrete footing). After those, a new demand page (gate cost, sandbag or road base calculator).
+- Embeds still to add when useful: mulch, topsoil, driveway gravel, paver base & sand.
+- Late Dec GSC export: compare quick-answer pages (2026-11-29, 2026-12-06 and 2026-12-13 batches) and new pages.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).

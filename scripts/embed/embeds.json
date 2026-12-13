@@ -38,5 +38,9 @@
   "fence-picket-calculator": {
     "path": "/fence-calculators/fence-picket-calculator/",
     "height": 910
+  },
+  "deck-board-calculator": {
+    "path": "/deck-calculators/deck-board-calculator/",
+    "height": 880
   }
 }
