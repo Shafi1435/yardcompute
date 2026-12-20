@@ -315,3 +315,64 @@ test("paver base guide links to the paver base and sand calculator", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "paver-base-sand-calculation", "index.html"), "utf8");
   assert.ok(html.includes('<a href="/paver-calculators/paver-base-sand-calculator/">Paver Base and Bedding Sand Calculator</a>'));
 });
+
+// 2026-12-20: quick answers, tables, examples and FAQs on the fence calculator and concrete order quantity guide.
+test("fence calculator quick answer, tables, corner example and FAQs match the calculators", () => {
+  const html = pageText("fence-calculator");
+  const fence = (length, spacing = 8) => run("fence-calculator", { length, spacing });
+  const n = (s) => s.split(" ")[0];
+  const cell = (r) => `${r["Fence sections"]}, ${r["Posts"]}`;
+  const box = html.slice(html.indexOf('class="quick-answer"'), html.indexOf('<div class="calc-layout">'));
+  assert.ok(box.includes(`<strong>${fence(100)["Fence sections"]}</strong> and <strong>${fence(100)["Posts"]}</strong>. At 6 ft spacing the same fence needs <strong>${fence(100, 6)["Posts"]}</strong>. A 200 ft fence at 8 ft spacing needs <strong>${fence(200)["Posts"]}</strong>`));
+  assert.ok(html.includes(`name="description" content="Free fence calculator: enter fence length and post spacing. A 100 ft fence at 8 ft spacing needs ${fence(100)["Fence sections"]} and ${fence(100)["Posts"]}.`));
+  for (const length of [50, 75, 100, 150, 200, 300]) {
+    const row = `<tr><td>${length} ft</td><td>${cell(fence(length, 6))}</td><td>${cell(fence(length, 8))}</td><td>${cell(fence(length, 10))}</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+    const m = run("privacy-fence-materials-calculator", { length });
+    const bags = run("fence-post-concrete-calculator", { posts: Number(n(m["Posts"])), diameter: 12, depth: 24 });
+    const row2 = `<tr><td>${length} ft</td><td>${n(m["Posts"])}</td><td>${n(m["Rails to order"])}</td><td>${n(m["Pickets to order"])}</td><td>${n(bags["Approx. 80-lb bags"])}</td></tr>`;
+    assert.ok(html.includes(row2), `missing row ${row2}`);
+  }
+  const sides = [50, 80, 50].map((length) => fence(length));
+  const posts = sides.reduce((t, r) => t + Number(n(r["Posts"])), 0);
+  const sections = sides.reduce((t, r) => t + Number(n(r["Fence sections"])), 0);
+  assert.ok(html.includes(`need ${sides.map((r) => n(r["Posts"])).join(", ").replace(/, (\d+)$/, ", and $1")} posts, or ${posts} in total`));
+  assert.ok(html.includes(`<strong>${posts - 2} posts</strong> and <strong>${sections} sections</strong>`));
+  assert.ok(html.includes(`${fence(100)["Posts"]} at 8 ft spacing, ${fence(100, 6)["Posts"]} at 6 ft spacing, or ${fence(100, 10)["Posts"]} at 10 ft spacing`));
+  assert.ok(html.includes(`${fence(200)["Fence sections"]} and ${fence(200)["Posts"]} at 8 ft spacing, or ${fence(200, 6)["Fence sections"]} and ${fence(200, 6)["Posts"]} at 6 ft spacing`));
+});
+
+test("concrete order quantity guide figures match the calculators", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "concrete-order-quantity", "index.html"), "utf8");
+  const slab = (length, width, depth) => run("concrete-calculator", { length, width, depth });
+  const yd = (r) => r["Approx. cubic yards"];
+  const n = (s) => s.split(" ")[0];
+  const ten = slab(10, 10, 4), twenty = slab(20, 20, 4);
+  const bags = run("concrete-bag-calculator")["Bags to order"];
+  const box = html.slice(html.indexOf('class="quick-answer"'), html.indexOf("</section>"));
+  for (const phrase of [ten["Concrete"], ten["Concrete with 10% waste"], `${n(yd(ten))} cubic yards`, `${n(yd(twenty))} cubic yards`]) assert.ok(box.includes(`<strong>${phrase}</strong>`), `quick answer should mention ${phrase}`);
+  assert.ok(html.includes(`4 in thick is ${ten["Concrete"]}, or ${n(yd(ten))} cubic yards with 10% extra. See the chart`));
+  for (const [l, w] of [[8, 10], [10, 10], [12, 12], [10, 20], [20, 20], [24, 24]]) {
+    const row = `<tr><td>${l} × ${w} ft (${l * w} sq ft)</td>${[4, 5, 6].map((d) => `<td>${yd(slab(l, w, d))}</td>`).join("")}</tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  for (const [area, depth] of [[81, 4], [64.8, 5], [54, 6]]) {
+    assert.equal(slab(area, 1, depth)["Concrete"], "27.00 cu ft");
+    assert.ok(html.includes(`${area} sq ft at ${depth} in`));
+  }
+  // 20 x 20 ft slab with a 12 in wide edge thickened by 8 in: centerline length 4 x (20 - 1) = 76 ft.
+  const edge = slab(4 * (20 - 1), 1, 8);
+  const total = Number(n(twenty["Concrete"])) + Number(n(edge["Concrete"]));
+  assert.ok(html.includes(`adds ${edge["Concrete"]}. The total is ${total.toFixed(2)} cu ft, or <strong>${((total * 1.1) / 27).toFixed(2)} cubic yards</strong>`));
+  assert.equal(run("concrete-bag-calculator", { length: 27, width: 1, depth: 12, waste: 0 })["Bags to order"], "45 bags");
+  assert.ok(html.includes("about 45 bags of 80-lb mix at 0.60 cu ft per bag"));
+  assert.ok(html.includes(`takes ${bags} with 10% extra`) && html.includes(`or ${bags} of 80-lb mix`));
+  assert.ok(html.includes(`needs ${n(yd(twenty))} cubic yards with 10% extra. At 5 in it needs ${n(yd(slab(20, 20, 5)))}, and at 6 in it needs ${n(yd(slab(20, 20, 6)))}.`));
+});
+
+test("related pages link to the fence calculator and concrete order quantity guide", () => {
+  for (const key of ["fence-rail-calculator", "fence-picket-calculator", "fence-gate-calculator", "privacy-fence-materials-calculator"])
+    assert.ok(pageText(key).includes('href="/fence-calculators/fence-calculator/"'), key);
+  for (const key of ["concrete-patio-calculator", "concrete-driveway-calculator", "concrete-footing-calculator"])
+    assert.ok(pageText(key).includes('href="/guides/concrete-order-quantity/"'), key);
+});

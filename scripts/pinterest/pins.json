@@ -1465,6 +1465,265 @@
     ]
    ],
    "note": "Taller walls may need an engineered design or a permit. Check local rules."
+  },
+  {
+   "id": "privacy-fence-materials-by-length",
+   "board": "fence",
+   "date": "2026-12-20",
+   "link": "https://yardcompute.com/fence-calculators/privacy-fence-materials-calculator/",
+   "title": "What Do I Need to Build a Privacy Fence? Materials Chart by Length",
+   "description": "Posts, rails and pickets for a wood privacy fence from 50 to 300 ft long. Use the free privacy fence materials calculator for your own length and picket size.",
+   "kicker": "Privacy fence",
+   "heading": "What Do I Need for a Privacy Fence?",
+   "sub": "Posts 8 ft apart, 3 rails, 5.5 in pickets, 1/8 in gap. Rails and pickets include 10% extra.",
+   "columns": [
+    "Fence length",
+    "Posts",
+    "Rails",
+    "Pickets"
+   ],
+   "rows": [
+    [
+     "50 ft",
+     "8",
+     "24",
+     "118"
+    ],
+    [
+     "75 ft",
+     "11",
+     "33",
+     "176"
+    ],
+    [
+     "100 ft",
+     "14",
+     "43",
+     "235"
+    ],
+    [
+     "150 ft",
+     "20",
+     "63",
+     "352"
+    ],
+    [
+     "200 ft",
+     "26",
+     "83",
+     "470"
+    ],
+    [
+     "300 ft",
+     "39",
+     "126",
+     "704"
+    ]
+   ],
+   "note": "Straight run. Add posts for corners and gates."
+  },
+  {
+   "id": "deck-materials-by-deck-size",
+   "board": "deck",
+   "date": "2026-12-20",
+   "link": "https://yardcompute.com/deck-calculators/deck-materials-calculator/",
+   "title": "How Much Lumber for a Deck? Boards and Joists by Deck Size",
+   "description": "Deck boards and joists for common deck sizes, from 10 x 10 to 20 x 16 ft. Enter your own size and spacing in the free deck materials calculator.",
+   "kicker": "Deck materials",
+   "heading": "How Much Lumber for a Deck?",
+   "sub": "5.5 in boards, 1/8 in gap, joists 16 in on center. Boards include 10% extra.",
+   "columns": [
+    "Deck size",
+    "Boards",
+    "Joists"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "25",
+     "9"
+    ],
+    [
+     "12 x 10 ft",
+     "25",
+     "10"
+    ],
+    [
+     "12 x 12 ft",
+     "29",
+     "10"
+    ],
+    [
+     "16 x 12 ft",
+     "29",
+     "13"
+    ],
+    [
+     "16 x 16 ft",
+     "39",
+     "13"
+    ],
+    [
+     "20 x 16 ft",
+     "39",
+     "16"
+    ]
+   ],
+   "note": "Boards run the first dimension; joists run the second. Beams, posts and rim joists are extra."
+  },
+  {
+   "id": "driveway-square-feet-chart",
+   "board": "concrete",
+   "date": "2026-12-20",
+   "link": "https://yardcompute.com/concrete-calculators/driveway-area-calculator/",
+   "title": "How Many Square Feet Is My Driveway? Size Chart",
+   "description": "Square feet and square yards for common one-car and two-car driveway sizes. The free driveway area calculator also adds a flared apron at the street.",
+   "kicker": "Driveway size",
+   "heading": "How Many Square Feet Is My Driveway?",
+   "sub": "Straight driveways, with no flare at the street.",
+   "columns": [
+    "Driveway size",
+    "Sq ft",
+    "Sq yd"
+   ],
+   "rows": [
+    [
+     "20 x 10 ft",
+     "200",
+     "22.22"
+    ],
+    [
+     "40 x 12 ft",
+     "480",
+     "53.33"
+    ],
+    [
+     "50 x 12 ft",
+     "600",
+     "66.67"
+    ],
+    [
+     "20 x 20 ft",
+     "400",
+     "44.44"
+    ],
+    [
+     "40 x 20 ft",
+     "800",
+     "88.89"
+    ],
+    [
+     "60 x 24 ft",
+     "1,440",
+     "160.00"
+    ]
+   ],
+   "note": "Add the apron, parking pads and turnarounds separately."
+  },
+  {
+   "id": "paver-edging-by-patio-size",
+   "board": "pavers",
+   "date": "2026-12-20",
+   "link": "https://yardcompute.com/paver-calculators/paver-edge-restraint-calculator/",
+   "title": "How Much Paver Edging Do I Need? Chart by Patio Size",
+   "description": "Linear feet of paver edge restraint for common patio sizes, with 10% extra for cuts. Use the free edge restraint calculator for your own patio.",
+   "kicker": "Paver edging",
+   "heading": "How Much Paver Edging Do I Need?",
+   "sub": "Edging on all four sides, with 10% extra for cuts.",
+   "columns": [
+    "Patio size",
+    "Perimeter",
+    "Order"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "40 ft",
+     "44 ft"
+    ],
+    [
+     "12 x 12 ft",
+     "48 ft",
+     "53 ft"
+    ],
+    [
+     "16 x 12 ft",
+     "56 ft",
+     "62 ft"
+    ],
+    [
+     "20 x 12 ft",
+     "64 ft",
+     "71 ft"
+    ],
+    [
+     "16 x 20 ft",
+     "72 ft",
+     "80 ft"
+    ],
+    [
+     "20 x 20 ft",
+     "80 ft",
+     "88 ft"
+    ]
+   ],
+   "note": "Skip any side that sits against a house wall or other solid edge."
+  },
+  {
+   "id": "gravel-bags-by-area",
+   "board": "lawn",
+   "date": "2026-12-20",
+   "link": "https://yardcompute.com/gravel-calculators/gravel-bag-calculator/",
+   "title": "How Many Bags of Gravel Do I Need? Chart by Area and Depth",
+   "description": "Bags of gravel for small paths and beds at 2, 3 and 4 inches deep, using 0.5 cu ft bags. Use the free gravel bag calculator for your own area and bag size.",
+   "kicker": "Bagged gravel",
+   "heading": "How Many Bags of Gravel Do I Need?",
+   "sub": "Half cubic foot bags, with 10% extra.",
+   "columns": [
+    "Area",
+    "2 in",
+    "3 in",
+    "4 in"
+   ],
+   "rows": [
+    [
+     "5 x 5 ft",
+     "10",
+     "14",
+     "19"
+    ],
+    [
+     "10 x 5 ft",
+     "19",
+     "28",
+     "37"
+    ],
+    [
+     "3 x 25 ft",
+     "28",
+     "42",
+     "55"
+    ],
+    [
+     "10 x 10 ft",
+     "37",
+     "55",
+     "74"
+    ],
+    [
+     "4 x 30 ft",
+     "44",
+     "66",
+     "88"
+    ],
+    [
+     "20 x 10 ft",
+     "74",
+     "110",
+     "147"
+    ]
+   ],
+   "note": "One cubic yard equals 54 half cubic foot bags. For big areas, price bulk delivery."
   }
  ]
 }

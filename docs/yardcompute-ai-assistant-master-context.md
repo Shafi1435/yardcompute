@@ -157,6 +157,21 @@ PENDING:
 - Embeds still to add when useful: mulch, topsoil, driveway gravel, paver base & sand.
 - Late Dec GSC export: compare quick-answer pages (2026-11-29, 2026-12-06 and 2026-12-13 batches) and new pages.
 
+## Change log — 2026-12-20 (weekly maintenance run, scheduled task)
+DONE:
+- Health check: 148/148 tests passed before changes; 0 broken internal links across 86 indexable pages (+11 noindex embeds); sitemap in src/worker.js and public/sitemap.xml matched all pages; titles and descriptions unique. Nothing needed fixing.
+- Pinterest: 5 new pins (numbers computed from app.js configs), all on pages not pinned before: privacy-fence-materials-by-length (fence, privacy fence materials calculator), deck-materials-by-deck-size (deck, deck materials calculator), driveway-square-feet-chart (concrete, driveway area calculator, "driveway area calculator" 30 impr), paver-edging-by-patio-size (pavers, paver edge restraint calculator), gravel-bags-by-area (lawn, gravel bag calculator, 16 impr). 36 pins total.
+- Ranking work (rotation): pages improved this run = /fence-calculators/fence-calculator/ (13 impr, pos 7.5) and /guides/concrete-order-quantity/ (13 impr, pos 19.8).
+  - Fence calculator: new title "Fence Calculator: How Many Posts and Sections Do I Need?" and meta with the 100 ft example; quick-answer box; posts/sections table (50–300 ft at 6/8/10 ft spacing); privacy fence materials table (posts, rails, pickets, 80-lb bags, from the privacy fence and fence post concrete calculators); three-sided backyard example with shared corners (25 posts, 24 sections); FAQs for 100 ft and 200 ft fences. Links added from fence rail, fence picket, fence gate and privacy fence materials calculators.
+  - Concrete order quantity guide: new title "How Much Concrete to Order: Cubic Yard Chart and Formula" and meta (H1 unchanged); quick-answer box (10 x 10 ft at 4 in = 1.36 yd³ with extra); cubic-yard chart by slab size (4/5/6 in); coverage per cubic yard (81 / 64.8 / 54 sq ft); thickened-edge example (7.50 yd³); bags vs ready-mix section; FAQs for 20 x 20 and 10 x 10 slabs. Links added from concrete patio, driveway and footing calculators and the concrete slab guide.
+  - 3 new page tests cover every new figure and the new links.
+- Embeddable widget: mulch calculator added (12 embeds), height measured with scripts/embed/measure.js. 152 tests.
+
+PENDING:
+- The striking-distance list from the 2026-11-29 export is now used up (all 11 pages improved between 2026-11-29 and 2026-12-20). A fresh GSC export (last 3 months, Pages + Queries) should decide the next pages. Without one: high-volume pages at 40–65 (post hole concrete calc 40, fence post concrete 43, concrete footing 48, retaining wall 53, pea gravel 65), or one new demand page (gate cost, sandbag or road base calculator).
+- Embeds still to add when useful: topsoil, driveway gravel, paver base & sand.
+- Compare the four quick-answer batches (2026-11-29, 12-06, 12-13, 12-20) and new pages against the 2026-11-29 numbers when the export arrives.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).

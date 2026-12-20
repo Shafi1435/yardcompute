@@ -42,5 +42,9 @@
   "deck-board-calculator": {
     "path": "/deck-calculators/deck-board-calculator/",
     "height": 880
+  },
+  "mulch-calculator": {
+    "path": "/landscaping-calculators/mulch-calculator/",
+    "height": 770
   }
 }
