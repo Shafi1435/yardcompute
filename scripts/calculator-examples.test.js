@@ -376,3 +376,56 @@ test("related pages link to the fence calculator and concrete order quantity gui
   for (const key of ["concrete-patio-calculator", "concrete-driveway-calculator", "concrete-footing-calculator"])
     assert.ok(pageText(key).includes('href="/guides/concrete-order-quantity/"'), key);
 });
+
+test("fence gate calculator width table, double gate example and FAQs match the calculator", () => {
+  const html = pageText("fence-gate-calculator");
+  const g = (o) => run("fence-gate-calculator", o);
+  const n = (s) => s.split(" ")[0];
+  const cell = (r) => `${n(r["Pickets without waste"])} (${n(r["Pickets to order"])} with extra)`;
+  for (const w of [3, 3.5, 4, 4.5, 5, 6, 8]) {
+    const row = `<tr><td>${w} ft</td><td>${cell(g({ width: w }))}</td><td>${cell(g({ width: w, picket: 3.5 }))}</td></tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  const l5 = g({ width: 5 }), l6 = g({ width: 6 });
+  const two = (r, k) => 2 * Number(n(r[k]));
+  assert.ok(html.includes(`<strong>${two(l5, "Pickets without waste")} pickets</strong> in total, or <strong>${two(l5, "Pickets to order")}</strong> to order`));
+  assert.ok(html.includes(`: ${two(l6, "Pickets without waste")} in total, ${two(l6, "Pickets to order")} to order`));
+  assert.ok(html.includes(`a 3 ft wide gate needs ${g({ width: 3 })["Pickets without waste"]}, or ${g({ width: 3 })["Pickets to order"]} with 10% extra. With 3.5 in pickets it needs ${g({ width: 3, picket: 3.5 })["Pickets without waste"]}.`));
+  assert.ok(html.includes(`a 4 ft gate needs ${g({ picket: 3.5 })["Pickets without waste"]}, or ${g({ picket: 3.5 })["Pickets to order"]} with 10% extra`));
+  assert.ok(html.includes(`<title>Fence Gate Calculator: How Many Pickets Does a Gate Need?</title>`));
+  assert.ok(html.includes(`A 4 x 6 ft wood gate needs ${g({})["Pickets without waste"]} (${n(g({})["Pickets to order"])} with extra)`));
+});
+
+test("paver calculation guide patio, walkway and FAQ figures match the paver calculator", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "paver-calculation", "index.html"), "utf8");
+  const p = (l, w, a, b) => run("paver-calculator", { length: l, width: w, paverLength: a, paverWidth: b });
+  const n = (s) => s.split(" ")[0];
+  for (const [l, w] of [[10, 10], [10, 12], [12, 12], [12, 16], [16, 16], [20, 20]]) {
+    const row = `<tr><td>${l} × ${w} ft (${l * w} sq ft)</td>${[[4, 8], [6, 6], [12, 12], [16, 16], [12, 24]].map(([a, b]) => `<td>${n(p(l, w, a, b)["Pavers to order"])}</td>`).join("")}</tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  for (const [l, w] of [[3, 10], [3, 25], [4, 20], [4, 30], [4, 50]]) {
+    const row = `<tr><td>${l} × ${w} ft</td>${[[4, 8], [6, 9], [16, 16]].map(([a, b]) => `<td>${n(p(l, w, a, b)["Pavers to order"])}</td>`).join("")}</tr>`;
+    assert.ok(html.includes(row), `missing row ${row}`);
+  }
+  const f1 = p(10, 10, 16, 16), f2 = p(12, 12, 12, 12), f3 = p(3, 25, 4, 8), f4 = p(3, 25, 16, 16), f5 = p(10, 10, 12, 12);
+  assert.ok(html.includes(`you need ${f1["Pavers without waste"]}, or ${f1["Pavers to order"]} with 10% extra. With 12 × 12 in pavers the same patio takes ${f5["Pavers without waste"]} (${n(f5["Pavers to order"])} with extra)`));
+  assert.ok(html.includes(`<p>${f2["Pavers without waste"]} before waste, or ${f2["Pavers to order"]} with 10% extra`));
+  assert.ok(html.includes(`With 4 × 8 in pavers you need ${f3["Pavers without waste"]} (${n(f3["Pavers to order"])} with extra); with 16 × 16 in pavers you need ${f4["Pavers without waste"]} (${n(f4["Pavers to order"])} with extra)`));
+  assert.ok(html.includes(`A 10x10 patio needs ${p(10, 10, 6, 6)["Pavers without waste"]} of 6x6 in or ${f1["Pavers without waste"]} of 16x16 in before extra.`));
+});
+
+test("related pages link to the fence gate calculator and paver calculation guide", () => {
+  for (const key of ["fence-post-spacing-calculator", "fence-material-calculator"])
+    assert.ok(pageText(key).includes('href="/fence-calculators/fence-gate-calculator/"'), key);
+  const guide = fs.readFileSync(path.join(__dirname, "..", "public", "guides", "fence-post-spacing", "index.html"), "utf8");
+  assert.ok(guide.includes('href="/fence-calculators/fence-gate-calculator/"'));
+  for (const key of ["paver-base-sand-calculator", "concrete-patio-calculator"])
+    assert.ok(pageText(key).includes('href="/guides/paver-calculation/"'), key);
+});
+
+test("french drain gravel page weight matches the calculator", () => {
+  const r = run("french-drain-gravel-calculator");
+  assert.equal(r["Gravel with waste"], "66.00 cu ft");
+  assert.ok(pageText("french-drain-gravel-calculator").includes(`calculator shows as ${r["Estimated weight"].replace("tons", "US tons")}`));
+});

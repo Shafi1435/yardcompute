@@ -46,5 +46,9 @@
   "mulch-calculator": {
     "path": "/landscaping-calculators/mulch-calculator/",
     "height": 770
+  },
+  "topsoil-calculator": {
+    "path": "/landscaping-calculators/topsoil-calculator/",
+    "height": 910
   }
 }
