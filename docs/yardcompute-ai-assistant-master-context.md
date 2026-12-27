@@ -172,6 +172,22 @@ PENDING:
 - Embeds still to add when useful: topsoil, driveway gravel, paver base & sand.
 - Compare the four quick-answer batches (2026-11-29, 12-06, 12-13, 12-20) and new pages against the 2026-11-29 numbers when the export arrives.
 
+## Change log — 2026-12-27 (weekly maintenance run, scheduled task)
+DONE:
+- Health check: 152/152 tests passed before changes; 0 broken internal links across 86 indexable pages (+12 noindex embeds); sitemap in src/worker.js and public/sitemap.xml matched all pages; titles and descriptions unique.
+- Fix: /gravel-calculators/french-drain-gravel-calculator/ worked example said 3.47 US tons, but the calculator shows 3.46 (66 × 105 ÷ 2,000 = 3.465). Text now states 3.465, shown as 3.46 US tons; new test.
+- Pinterest: 5 new pins (numbers computed from app.js configs), all on pages not pinned before: picket-gap-per-8-ft-section (fence, fence picket spacing calculator), concrete-yard-coverage-by-thickness (concrete, concrete order quantity guide), deck-joist-lumber-by-deck-size (deck, deck joist calculator), french-drain-gravel-by-length (lawn, french drain gravel calculator, "french drain gravel calculator" 47 impr), paver-base-gravel-by-depth (pavers, paver base & sand guide). 41 pins total.
+- Ranking work (rotation): no GSC export newer than 2026-11-29 was available, and the 11-29 striking-distance pages were last touched 4 runs ago, so the two with the most impressions were improved again. Pages improved this run = /fence-calculators/fence-gate-calculator/ (263 impr, pos 21.9) and /guides/paver-calculation/ (300 impr, pos 27.0).
+  - Fence gate calculator: new title "Fence Gate Calculator: How Many Pickets Does a Gate Need?" and meta with the 4 x 6 ft example (og/twitter too); pickets-by-gate-width table (3–8 ft, 1x6 and 1x4 pickets); double gate example (10 ft = two 5 ft leaves: 22 pickets / 26 to order; 12 ft: 26 / 30); FAQs for a 3 ft gate, a 10 ft double gate and 1x4 pickets on a 4 ft gate; link to the picket spacing calculator. Links to it added from fence post spacing calculator, fence material calculator and fence post spacing guide.
+  - Paver calculation guide: new title "How Many Pavers Do I Need? Charts for Patios and Walkways" and meta with the 10x10 example (H1 and Article headline unchanged); pavers-by-patio-size table (10x10 to 20x20 ft, 4x8/6x6/12x12/16x16/12x24 in); walkway table (3x10 to 4x50 ft); FAQs for 16x16 pavers on a 10x10 patio (GSC query), 12x12 on a 12x12 and a 3x25 walkway (GSC query); related links to paver base & sand, polymeric sand, edge restraint and permeable paver calculators. Links to it added from paver base & sand calculator and concrete patio calculator.
+  - 4 new tests cover every new figure, the new links and the french drain fix (157 total).
+- Embeddable widget: topsoil calculator added (13 embeds), height measured with scripts/embed/measure.js.
+
+PENDING:
+- A fresh GSC export (last 3 months, Pages + Queries) is still needed: compare the five quick-answer batches (2026-11-29, 12-06, 12-13, 12-20, 12-27) and the new pages against the 2026-11-29 numbers, and pick the next striking-distance pages from it.
+- Without an export, next runs (not improved in the last 3 runs): grass seed calc (178 / 23.1), fence post spacing guide (144 / 13.7), fence panel calc (66 / 18.1); then high-volume pages at 40–65 or one new demand page (gate cost, sandbag or road base calculator).
+- Embeds still to add when useful: driveway gravel, paver base & sand.
+
 ## Pinterest auto-publishing (added 2026-11-15)
 - Pins are defined in `scripts/pinterest/pins.json` (boards + pins). `python3 scripts/pinterest/build.py` renders `public/assets/pins/<id>.png` (1000x1500) and writes one RSS 2.0 feed per board at `public/pins/<board>.xml`.
 - Pinterest business account auto-publishes new feed items to the matching board within ~24 h (oldest first). Feeds must only link to yardcompute.com (claimed domain).

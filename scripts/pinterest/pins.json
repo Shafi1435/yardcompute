@@ -1724,6 +1724,241 @@
     ]
    ],
    "note": "One cubic yard equals 54 half cubic foot bags. For big areas, price bulk delivery."
+  },
+  {
+   "id": "picket-gap-per-8-ft-section",
+   "board": "fence",
+   "date": "2026-12-27",
+   "link": "https://yardcompute.com/fence-calculators/fence-picket-spacing-calculator/",
+   "title": "How Far Apart Should Fence Pickets Be? Pickets per 8 ft Run",
+   "description": "Pickets and the real, evenly spaced gap for an 8 ft run of spaced-picket fence. Use the free fence picket spacing calculator for your own length and picket width.",
+   "kicker": "Spaced picket fence",
+   "heading": "How Far Apart Should Fence Pickets Be?",
+   "sub": "Pickets per 8 ft run, with equal gaps.",
+   "columns": [
+    "Picket, max gap",
+    "Pickets",
+    "Real gap"
+   ],
+   "rows": [
+    [
+     "3.5 in, 2 in",
+     "18",
+     "1.941 in"
+    ],
+    [
+     "3.5 in, 3 in",
+     "16",
+     "2.667 in"
+    ],
+    [
+     "5.5 in, 1 in",
+     "15",
+     "0.964 in"
+    ],
+    [
+     "5.5 in, 2 in",
+     "14",
+     "1.462 in"
+    ],
+    [
+     "5.5 in, 3 in",
+     "12",
+     "2.727 in"
+    ],
+    [
+     "5.5 in, 4 in",
+     "11",
+     "3.550 in"
+    ]
+   ],
+   "note": "Check local codes: pool and child-safety fences often limit gaps to 4 in or less."
+  },
+  {
+   "id": "concrete-yard-coverage-by-thickness",
+   "board": "concrete",
+   "date": "2026-12-27",
+   "link": "https://yardcompute.com/guides/concrete-order-quantity/",
+   "title": "How Much Does a Yard of Concrete Cover? Chart by Thickness",
+   "description": "Square feet one cubic yard of concrete covers at 3 to 8 inches thick, plus what a 10 x 10 ft slab needs. Read the concrete order guide to plan your own pour.",
+   "kicker": "Ordering concrete",
+   "heading": "How Much Does a Yard of Concrete Cover?",
+   "sub": "Square feet per cubic yard, and a 10 x 10 ft slab.",
+   "columns": [
+    "Thickness",
+    "Sq ft per yd³",
+    "10 x 10 slab"
+   ],
+   "rows": [
+    [
+     "3 in",
+     "108 sq ft",
+     "1.02 yd³"
+    ],
+    [
+     "4 in",
+     "81 sq ft",
+     "1.36 yd³"
+    ],
+    [
+     "5 in",
+     "64.8 sq ft",
+     "1.70 yd³"
+    ],
+    [
+     "6 in",
+     "54 sq ft",
+     "2.04 yd³"
+    ],
+    [
+     "8 in",
+     "40.5 sq ft",
+     "2.72 yd³"
+    ]
+   ],
+   "note": "Slab column includes 10% extra. Ready-mix is usually ordered in quarter or half yards."
+  },
+  {
+   "id": "deck-joist-lumber-by-deck-size",
+   "board": "deck",
+   "date": "2026-12-27",
+   "link": "https://yardcompute.com/deck-calculators/deck-joist-calculator/",
+   "title": "How Many Joists Does My Deck Need? Joists and Lumber by Size",
+   "description": "Joist count and joist lumber in linear feet for common deck sizes at 16 in on center. Use the free deck joist calculator for your own deck.",
+   "kicker": "Deck framing",
+   "heading": "How Many Joists Does My Deck Need?",
+   "sub": "16 in on center. Size is joist length x deck width.",
+   "columns": [
+    "Deck size",
+    "Joists",
+    "Linear ft"
+   ],
+   "rows": [
+    [
+     "10 x 10 ft",
+     "9",
+     "99.0"
+    ],
+    [
+     "12 x 12 ft",
+     "10",
+     "132.0"
+    ],
+    [
+     "16 x 12 ft",
+     "10",
+     "176.0"
+    ],
+    [
+     "16 x 16 ft",
+     "13",
+     "228.8"
+    ],
+    [
+     "20 x 16 ft",
+     "13",
+     "286.0"
+    ],
+    [
+     "20 x 20 ft",
+     "16",
+     "352.0"
+    ]
+   ],
+   "note": "Linear feet include 10% extra. Rim joists, beams and blocking are extra."
+  },
+  {
+   "id": "french-drain-gravel-by-length",
+   "board": "lawn",
+   "date": "2026-12-27",
+   "link": "https://yardcompute.com/gravel-calculators/french-drain-gravel-calculator/",
+   "title": "How Much Gravel for a French Drain? Chart by Trench Length",
+   "description": "Cubic yards and tons of drain gravel for a 12 in wide, 18 in deep French drain trench. Use the free French drain gravel calculator for your own trench.",
+   "kicker": "Yard drainage",
+   "heading": "How Much Gravel for a French Drain?",
+   "sub": "12 in wide x 18 in deep trench, 10% extra.",
+   "columns": [
+    "Trench length",
+    "Cubic yards",
+    "Tons"
+   ],
+   "rows": [
+    [
+     "25 ft",
+     "1.53 yd³",
+     "2.17"
+    ],
+    [
+     "50 ft",
+     "3.06 yd³",
+     "4.33"
+    ],
+    [
+     "75 ft",
+     "4.58 yd³",
+     "6.50"
+    ],
+    [
+     "100 ft",
+     "6.11 yd³",
+     "8.66"
+    ],
+    [
+     "150 ft",
+     "9.17 yd³",
+     "12.99"
+    ],
+    [
+     "200 ft",
+     "12.22 yd³",
+     "17.32"
+    ]
+   ],
+   "note": "Tons use 105 lb per cu ft. The pipe takes some space, so the real need is a bit lower."
+  },
+  {
+   "id": "paver-base-gravel-by-depth",
+   "board": "pavers",
+   "date": "2026-12-27",
+   "link": "https://yardcompute.com/guides/paver-base-sand-calculation/",
+   "title": "How Much Base Gravel Under Pavers? Chart by Base Depth",
+   "description": "Base gravel for a 12 x 12 ft paver patio at 4 to 12 inches of base, plus the bedding sand. Read the paver base and sand guide to work out your own project.",
+   "kicker": "Paver patio base",
+   "heading": "How Much Base Gravel Under Pavers?",
+   "sub": "12 x 12 ft patio, 10% extra.",
+   "columns": [
+    "Base depth",
+    "Cubic feet",
+    "Cubic yards"
+   ],
+   "rows": [
+    [
+     "4 in",
+     "52.80",
+     "1.96 yd³"
+    ],
+    [
+     "6 in",
+     "79.20",
+     "2.93 yd³"
+    ],
+    [
+     "8 in",
+     "105.60",
+     "3.91 yd³"
+    ],
+    [
+     "10 in",
+     "132.00",
+     "4.89 yd³"
+    ],
+    [
+     "12 in",
+     "158.40",
+     "5.87 yd³"
+    ]
+   ],
+   "note": "Plus 1 in of bedding sand: 13.20 cu ft. Driveways and soft soil need a deeper base."
   }
  ]
 }
