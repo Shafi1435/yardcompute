@@ -234,6 +234,15 @@ Embeddable calculator widget for organic backlinks. Build it across the next wee
 - Never hide links, never add keyword-stuffed or hidden anchor text, never require the link to use specific keywords.
 - Add tests that every embed page loads its config and contains the attribution link.
 
+## Change log — 2026-12-27 evening (owner chat session, not a weekly run)
+New GSC export (3 months to ~Dec 25) is summarized in the Project doc claude/yardcompute-status.md: 7 clicks, 8,111 impressions, 99 queries in the top 10 (was 24 on 11-29). Owner decided: no AdSense application yet; keep improving the site.
+DONE (ranking work brought forward from the 2027-01-03 run):
+- /home-calculators/tile-calculator/ (118 impr / pos 15.0; "tile calculator" 41 / 15.4): new title "Tile Calculator: How Many Tiles Do I Need? (Sq Ft and Boxes)", meta, quick answer, tiles-per-100-sq-ft chart (8 sizes), common room sizes table, tile square footage how-to, large-format/diagonal example, 3 FAQs, more related links; new inbound links from drywall and paint calculators.
+- /concrete-calculators/driveway-area-calculator/ (113 / 15.3): shorter title "Driveway Area Calculator: Square Feet and Square Yards", quick answer; new inbound links from the driveway gravel guide, concrete driveway guide and paver calculator.
+- Tests for every new figure (166 tests).
+ROTATION: tile calc + driveway area calc count as improved on 2026-12-27. The 2027-01-03 run should take fence panel calc (151 / 15.7) and grass seed calc (269 / 28.0), then gravel calc (53 / 18.3) and the fence post spacing guide/calculator cannibalization fix.
+Outreach: owner connected Gmail (yardcompute@gmail.com) and asked Claude to send outreach emails; a separate daily scheduled task handles it (see Project doc claude/yardcompute-outreach.md).
+
 ## Current site scale
 - About 50 calculators.
 - 7 categories.

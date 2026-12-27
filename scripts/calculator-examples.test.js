@@ -190,6 +190,15 @@ const quickAnswerCases = [
   ["gravel-calculators/gravel-bag-calculator", "gravel-bag-calculator", { length: 27, width: 1, depth: 12, waste: 0 }, { "Cubic yards": "1.00 yd³", "Bags to order": "54 bags" }, ["<strong>54</strong> half-cubic-foot bags"]],
   ["paver-calculators/permeable-paver-calculator", "permeable-paver-calculator", {}, { "Project area": "240.00 sq ft", "Pavers to order": "1056 pavers", "Base aggregate volume": "176.00 cu ft", "Base aggregate": "6.52 yd³" }, ["<strong>1,056 pavers</strong>", "<strong>176 cu ft</strong> (<strong>6.52 cubic yards</strong>)"]],
   ["paver-calculators/permeable-paver-calculator", "permeable-paver-calculator", { paverLength: 8, paverWidth: 4 }, { "Pavers to order": "1188 pavers" }, ["<strong>1,188 pavers</strong>"]],
+  // 2027-01-03 ranking work (done early on 2026-12-27 at the owner's request)
+  ["home-calculators/tile-calculator", "tile-calculator", {}, { "Project area": "120.00 sq ft", "Tiles to order": "132 tiles" }, ["<strong>120 sq ft</strong>", "<strong>132 tiles</strong> of 12 × 12 in"]],
+  ["home-calculators/tile-calculator", "tile-calculator", { tileWidth: 24 }, { "Tiles to order": "66 tiles" }, ["<strong>66 tiles</strong> of 12 × 24 in"]],
+  ["home-calculators/tile-calculator", "tile-calculator", { length: 5, width: 8 }, { "Project area": "40.00 sq ft", "Tiles to order": "44 tiles" }, ["<strong>44 tiles</strong> of 12 × 12 in"]],
+  ["home-calculators/tile-calculator", "tile-calculator", { length: 10, width: 10 }, { "Tiles to order": "110 tiles" }, ["<strong>110</strong> 12 × 12 tiles"]],
+  ["home-calculators/tile-calculator", "tile-calculator", { length: 10, width: 10, tileWidth: 24 }, { "Tiles to order": "55 tiles" }, ["<strong>55</strong> 12 × 24 tiles"]],
+  ["concrete-calculators/driveway-area-calculator", "driveway-area-calculator", { streetWidth: 12 }, { "Total area": "600.00 sq ft", "Square yards": "66.67 sq yd" }, ["<strong>600 sq ft</strong> (<strong>66.67 sq yd</strong>)"]],
+  ["concrete-calculators/driveway-area-calculator", "driveway-area-calculator", {}, { "Apron flare": "18.00 sq ft", "Total area": "618.00 sq ft", "Square yards": "68.67 sq yd" }, ["<strong>618 sq ft</strong> (<strong>68.67 sq yd</strong>)"]],
+  ["concrete-calculators/driveway-area-calculator", "driveway-area-calculator", { length: 20, width: 20, streetWidth: 20, flareLength: 0 }, { "Total area": "400.00 sq ft", "Square yards": "44.44 sq yd" }, ["<strong>400 sq ft</strong> (<strong>44.44 sq yd</strong>)"]],
 ];
 
 for (const [page, key, overrides, expected, phrases] of quickAnswerCases) {
@@ -428,4 +437,22 @@ test("french drain gravel page weight matches the calculator", () => {
   const r = run("french-drain-gravel-calculator");
   assert.equal(r["Gravel with waste"], "66.00 cu ft");
   assert.ok(pageText("french-drain-gravel-calculator").includes(`calculator shows as ${r["Estimated weight"].replace("tons", "US tons")}`));
+});
+
+test("tile page charts match the tile calculator", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "public", "home-calculators", "tile-calculator", "index.html"), "utf8");
+  const per100 = [[4, 4, 900, 990], [3, 6, 800, 880], [6, 6, 400, 440], [12, 12, 100, 110], [6, 24, 100, 110], [18, 18, 45, 49], [12, 24, 50, 55], [24, 24, 25, 28]];
+  for (const [a, b, base, withWaste] of per100) {
+    assert.equal(run("tile-calculator", { length: 10, width: 10, tileLength: a, tileWidth: b, waste: 0 })["Tiles to order"], `${base} tiles`);
+    assert.equal(run("tile-calculator", { length: 10, width: 10, tileLength: a, tileWidth: b })["Tiles to order"], `${withWaste} tiles`);
+    assert.ok(html.includes(`<td>${base}</td><td>${withWaste}</td>`), `per-100 row ${a}x${b}`);
+  }
+  const rooms = [[5, 8, [44, 22, 11]], [10, 10, [110, 55, 28]], [12, 10, [132, 66, 33]], [12, 12, [159, 80, 40]], [15, 20, [330, 165, 83]]];
+  for (const [L, W, counts] of rooms) {
+    const got = [[12, 12], [12, 24], [24, 24]].map(([a, b]) => parseInt(run("tile-calculator", { length: L, width: W, tileLength: a, tileWidth: b })["Tiles to order"]));
+    assert.deepEqual(got, counts);
+    assert.ok(html.includes(`<td>${counts[0]}</td><td>${counts[1]}</td><td>${counts[2]}</td>`), `room row ${L}x${W}`);
+  }
+  assert.equal(run("tile-calculator", { tileLength: 24, tileWidth: 24, waste: 15 })["Tiles to order"], "35 tiles");
+  assert.ok(html.includes("<strong>35 tiles</strong>"));
 });
